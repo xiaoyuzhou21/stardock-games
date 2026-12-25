@@ -6,7 +6,28 @@
 
 星坞 App 下载与安装：https://xiaoyuzhou21.github.io/htmlshell-ios/ ｜ 主仓库：https://github.com/xiaoyuzhou21/htmlshell-ios
 
-## 精选内容（28 件）
+## 旗舰 10 件（先玩这些）
+
+多人派对 5（同 Wi-Fi LAN v2 加密联机、单机可降级）+ 高频工具 3（数据只存本机）+ 原生能力展示 2（同步精度与原生能力体检）。旗舰带原生增强：触觉反馈、屏幕常亮开关、系统分享。
+
+| # | 旗舰 | 类别 | 版本 | 下载 |
+|---|---|---|---|---|
+| 1 | 星坞你画我猜 | 多人派对 | v1.1.0 | [packages/draw-guess.stardock](packages/draw-guess.stardock) |
+| 2 | 星光抢答王 | 多人派对 | v1.1.0 | [packages/lan-quiz.stardock](packages/lan-quiz.stardock) |
+| 3 | 星坞大转盘 | 多人派对 | v1.1.0 | [packages/lan-party-wheel.stardock](packages/lan-party-wheel.stardock) |
+| 4 | 星坞投票箱 | 多人派对 | v1.1.0 | [packages/lan-vote.stardock](packages/lan-vote.stardock) |
+| 5 | 星速反应 | 多人派对 | v1.1.0 | [packages/lan-reaction.stardock](packages/lan-reaction.stardock) |
+| 6 | 专注舱 · 番茄钟 | 高频工具 | v1.1.0 | [packages/focus-cabin.stardock](packages/focus-cabin.stardock) |
+| 7 | 轻记账 | 高频工具 | v1.1.0 | [packages/light-ledger.stardock](packages/light-ledger.stardock) |
+| 8 | 星轨习惯 | 高频工具 | v1.1.0 | [packages/star-habit.stardock](packages/star-habit.stardock) |
+| 9 | 星坞同步节拍 | 原生能力展示 | v1.1.0 | [packages/sync-metronome.stardock](packages/sync-metronome.stardock) |
+| 10 | 星坞能力台 | 原生能力展示 | v1.0.0 | [packages/star-capability.stardock](packages/star-capability.stardock) |
+
+## 联邦目录：任何人可托管精选源
+
+官方精选只是默认源。任何人把 `catalog.json` + `.stardock` 包放在任意静态 HTTPS 托管上，用户在星坞精选页粘贴源 URL 即可订阅/退订（订阅列表只存本机）；官方只做审核推荐与安全标记（[marks.json](marks.json)：🏅官方精选 / ✅官方审核推荐 / 🔒身份已验证 / ⚠️已知风险），不做唯一货架。开自己的源：[federation-template/](federation-template/README.md)（含 Ed25519 目录签名工具 `tools/sign-catalog.mjs`）。完整协议见主仓库 docs/flagship-federation.md。
+
+## 精选内容（29 件）
 
 | 名称 | 作者 | 联机 | 下载 |
 |---|---|---|---|
@@ -38,6 +59,7 @@
 | 星琴 | 星坞 StarDock 示例库 | — | [packages/star-piano.stardock](packages/star-piano.stardock) |
 | 星轨贪吃蛇 | 星坞 StarDock 示例库 | — | [packages/star-snake.stardock](packages/star-snake.stardock) |
 | 星壁纸工坊 | 星坞 StarDock 示例库 | — | [packages/star-wallpaper.stardock](packages/star-wallpaper.stardock) |
+| 星坞能力台 | xiaoyuzhou21 | — | [packages/star-capability.stardock](packages/star-capability.stardock) |
 
 机器可读目录：[catalog.json](catalog.json)（名称/作者/版本/图标/下载/权限/联机标记/哈希）。
 

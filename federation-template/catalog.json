@@ -1,0 +1,37 @@
+{
+ "apps": [
+  {
+   "author": "你的名字",
+   "description": "说明玩法与数据去向。权限与包内 manifest 必须一致；sha256/size 必填，星坞下载后校验不符会拒绝安装。",
+   "downloadURL": "https://example.com/my-stardock-source/packages/my-first-pack.stardock",
+   "featured": true,
+   "icon": "https://example.com/my-stardock-source/icons/my-first-pack.svg",
+   "id": "com.example.my-first-pack",
+   "lan": {
+    "protocol": "stardock-lan/1",
+    "required": false,
+    "supported": false
+   },
+   "license": "PolyForm-Noncommercial-1.0.0",
+   "name": "示例内容包（替换为你的包）",
+   "permissions": [
+    "storage"
+   ],
+   "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "size": 0,
+   "slug": "my-first-pack",
+   "version": "1.0.0"
+  }
+ ],
+ "description": "一句话说明这个源收什么。用户在星坞精选页粘贴本文件 URL 即可订阅。",
+ "formatVersion": 1,
+ "homepage": "https://example.com/my-stardock-source/",
+ "name": "我的精选源（改成你的源名）",
+ "official": false,
+ "publisher": {
+  "contact": "https://example.com/contact",
+  "homepage": "https://example.com/",
+  "name": "你的名字或团队名"
+ },
+ "updatedAt": "2026-12-25T00:00:00Z"
+}

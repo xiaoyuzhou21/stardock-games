@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>星坞精选 StarDock Games</title>
 <style>
 body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#eef4ff;background:radial-gradient(1000px 600px at 20% -10%,#2a4a8f,transparent),radial-gradient(800px 500px at 90% 0,#14532d55,transparent),linear-gradient(160deg,#0b1e3f,#071228);min-height:100vh}
 .wrap{max-width:980px;margin:0 auto;padding:32px 18px 60px}
-h1{font-size:34px;margin:8px 0}.sub{color:#b9c9e8}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:24px}
+h1{font-size:34px;margin:8px 0}h2{font-size:22px;margin:34px 0 4px}.sub{color:#b9c9e8;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:18px}
 .card{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.28);border-radius:24px;padding:18px;backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.card.flag{border-color:rgba(255,233,168,.65);box-shadow:0 12px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,233,168,.5)}
 .card img{width:64px;height:64px;border-radius:16px}
 .card h3{margin:10px 0 4px}.meta{color:#a9bde0;font-size:13px}.desc{color:#d7e3f8;font-size:14px;line-height:1.55}
 .tag{display:inline-block;padding:2px 9px;border-radius:99px;background:rgba(125,240,200,.18);color:#9df0d2;font-size:12px;margin-right:6px}
+.tag.gold{background:rgba(255,233,168,.22);color:#ffe9a8}
 .btn{display:inline-block;margin:12px 8px 0 0;padding:10px 16px;border-radius:14px;text-decoration:none;font-weight:600}
 .primary{background:linear-gradient(135deg,#ffe9a8,#ffc46b);color:#4a3200}.ghost{border:1px solid rgba(255,255,255,.4);color:#eef4ff}
 a{color:#9df0d2}footer{margin-top:36px;color:#8fa5c9;font-size:13px;line-height:1.7}
@@ -19,19 +21,37 @@ a{color:#9df0d2}footer{margin-top:36px;color:#8fa5c9;font-size:13px;line-height:
 <p class="sub">StarDock 精选游戏与内容包 · .stardock 格式 · 下载后用星坞打开，或点一键导入<br>
 国内访问：GitHub 可能不稳定，目录与包已备 jsDelivr 镜像（卡片内「镜像下载」），内容一致、速度未经实测。<br>
 没有星坞？<a href="https://xiaoyuzhou21.github.io/htmlshell-ios/">先安装星坞 App</a> · <a href="https://github.com/xiaoyuzhou21/stardock-games/issues/new/choose">投稿上传你的游戏</a></p>
+
+<h2>🏆 旗舰 10 件 · 先玩这些</h2>
+<p class="sub">多人派对 5（同 Wi-Fi 联机）+ 高频工具 3（数据只存本机）+ 原生能力展示 2。旗舰带触觉、常亮、系统分享原生增强。</p>
+<div class="grid" id="flagGrid">加载中…</div>
+
+<h2>全部精选</h2>
 <div class="grid" id="grid">加载中…</div>
+
+<h2>🌐 联邦目录 · 任何人可托管精选源</h2>
+<p class="sub">官方精选只是默认源：任何人把 catalog.json 与 .stardock 包放在任意静态 HTTPS 托管上，你在星坞精选页粘贴源 URL 即可订阅/退订，订阅列表只存本机。官方只做审核推荐与安全标记（🏅官方精选 / ✅官方审核推荐 / 🔒身份已验证 / ⚠️已知风险，见 <a href="../marks.json">marks.json</a>），不做唯一货架。想开自己的源：<a href="https://github.com/xiaoyuzhou21/stardock-games/tree/main/federation-template">federation-template 模板</a>。</p>
+
 <footer>个人自用免费，商业使用需联系作者 xiaoyuzhou21 交涉取得书面授权。投稿作品版权归投稿者，侵权举报见仓库 Issue 模板。<br>
 Free for personal use; commercial use requires written authorization.</footer>
 </div><script>
 const mirror=u=>u.replace('https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/','https://cdn.jsdelivr.net/gh/xiaoyuzhou21/stardock-games@main/');
-fetch('../catalog.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch('https://cdn.jsdelivr.net/gh/xiaoyuzhou21/stardock-games@main/catalog.json').then(r=>r.json())).then(c=>{
- document.getElementById('grid').innerHTML=c.apps.map(a=>`
- <div class="card"><img src="${a.icon}" alt="">
- <h3>${a.name}</h3><div class="meta">${a.author} · v${a.version} · ${(a.size/1024).toFixed(0)} KB</div>
- <p class="desc">${a.description}</p>
- ${a.lan&&a.lan.supported?'<span class="tag">局域网联机</span>':''}${a.permissions.map(p=>`<span class="tag">${p}</span>`).join('')}
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CAT={party:'多人派对',tool:'高频工具',native:'原生能力展示'};
+function card(a){
+ return `<div class="card${a.flagship?' flag':''}"><img src="${esc(a.icon)}" alt="">
+ <h3>${esc(a.name)}</h3><div class="meta">${esc(a.author)} · v${esc(a.version)} · ${(a.size/1024).toFixed(0)} KB</div>
+ <p class="desc">${esc(a.description)}</p>
+ ${a.flagship?`<span class="tag gold">🏆 旗舰 #${a.flagship.rank} · ${CAT[a.flagship.category]||''}</span>`:''}
+ <span class="tag">🏅 官方精选</span>
+ ${a.lan&&a.lan.supported?'<span class="tag">局域网联机</span>':''}${(a.permissions||[]).map(p=>`<span class="tag">${esc(p)}</span>`).join('')}
  <br><a class="btn primary" href="stardock://import?url=${encodeURIComponent(a.downloadURL)}">一键导入星坞</a>
- <a class="btn ghost" href="${a.downloadURL}">下载 .stardock</a>
- <a class="btn ghost" href="${mirror(a.downloadURL)}">镜像下载</a></div>`).join('');
-}).catch(e=>{document.getElementById('grid').textContent='目录加载失败：'+e});
+ <a class="btn ghost" href="${esc(a.downloadURL)}">下载 .stardock</a>
+ <a class="btn ghost" href="${esc(mirror(a.downloadURL))}">镜像下载</a></div>`;
+}
+fetch('../catalog.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch('https://cdn.jsdelivr.net/gh/xiaoyuzhou21/stardock-games@main/catalog.json').then(r=>r.json())).then(c=>{
+ const flag=c.apps.filter(a=>a.flagship).sort((x,y)=>x.flagship.rank-y.flagship.rank);
+ document.getElementById('flagGrid').innerHTML=flag.map(card).join('');
+ document.getElementById('grid').innerHTML=c.apps.map(card).join('');
+}).catch(e=>{document.getElementById('grid').textContent='目录加载失败：'+e;document.getElementById('flagGrid').textContent='';});
 </script></body></html>

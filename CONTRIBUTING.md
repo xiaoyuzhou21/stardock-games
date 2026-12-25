@@ -16,3 +16,7 @@
 ## 版权声明
 
 投稿即声明：作品为本人原创或已获充分授权，不侵犯他人版权/商标；同意本库标注作者分发；商业授权口径在 manifest `license` 写明，未写明默认仅个人自用、商用联系作者。侵权内容经举报核实后下架。
+
+## 联邦源：不投稿也能被订阅
+
+不想进官方精选也可以自建源：复制 `federation-template/` 的 `catalog.json`，把包与图标放任意静态 HTTPS 托管，用户在星坞精选页粘贴你的源 URL 即可订阅。官方只做审核推荐与安全标记（`marks.json`），不审核上架资格。源稳定后可开 Issue 申请「✅ 官方审核推荐」，审核结论与日期公开。详见 [federation-template/README.md](federation-template/README.md)。

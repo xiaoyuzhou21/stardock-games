@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>星坞能力台 · StarDock Capability Deck</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#fff;--dim:rgba(255,255,255,.72);--glass:rgba(255,255,255,.13);--line:rgba(255,255,255,.32);--gold:#ffe9a8;--mint:#9df0d2;--bad:#ffb3b3}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);
+background:radial-gradient(900px 520px at 15% -10%,#2a4a8f,transparent),radial-gradient(800px 480px at 95% 0,#0f513255,transparent),linear-gradient(160deg,#0b1e3a,#123a5e 55%,#0d2b45);
+min-height:100vh;padding:calc(18px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+.wrap{max-width:880px;margin:0 auto}
+header{display:flex;gap:14px;align-items:center}
+.star{width:58px;height:58px;flex:none;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
+h1{font-size:27px;margin:0}.sub{color:var(--dim);font-size:13px;margin-top:3px;line-height:1.5}
+#langBtn{margin-left:auto}
+button{font:inherit;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:999px;
+padding:9px 15px;cursor:pointer;backdrop-filter:blur(12px)}
+button:active{transform:scale(.97)}button.on{background:var(--gold);color:#5b4300;border-color:var(--gold);font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+.hero{margin:18px 0;padding:16px 18px;border-radius:24px;background:var(--glass);border:1px solid var(--line);
+backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 12px 32px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.45);line-height:1.65;font-size:14px}
+.hero b{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:17px;
+backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 12px 32px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.4)}
+.card h2{font-size:17px;margin:0 0 2px;display:flex;align-items:center;gap:8px}
+.badge{margin-left:auto;font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.badge.ok{background:rgba(125,240,200,.2);border-color:rgba(125,240,200,.55);color:var(--mint)}
+.badge.no{background:rgba(255,179,179,.14);border-color:rgba(255,179,179,.45);color:var(--bad)}
+.card p{font-size:13px;color:var(--dim);line-height:1.6;margin:7px 0 12px;min-height:40px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.out{margin-top:11px;font-size:12.5px;line-height:1.6;color:var(--mint);word-break:break-word;min-height:20px}
+.out.err{color:var(--bad)}
+pre{margin:0;font:11.5px/1.6 ui-monospace,Menlo,monospace;color:#d7e3f8;white-space:pre-wrap;word-break:break-word}
+footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:28px;line-height:1.8}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body><div class="wrap">
+<header>
+<svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 38 L97 38 L68 59 L79 94 L50 72 L21 94 L32 59 L3 38 L39 38 Z" fill="#ffe9a8" stroke="#fff3cf" stroke-width="2"/><path d="M50 4 L50 72 L21 94 L32 59 L3 38 L39 38 Z" fill="#ffd97a" opacity=".75"/></svg>
+<div><h1 data-zh="星坞能力台" data-en="StarDock Capability Deck">星坞能力台</h1>
+<div class="sub" data-zh="原生能力体检台 · 逐项真试，不支持如实降级" data-en="Native capability deck · try each one, honest fallback">原生能力体检台 · 逐项真试，不支持如实降级</div></div>
+<button id="langBtn" aria-label="Language">EN</button></header>
+
+<div class="hero" id="hero"></div>
+<div class="grid" id="grid"></div>
+<footer>© 2026 xiaoyuzhou21 / 星坞 StarDock · <span data-zh="能力规范见主仓库 docs/capability-api.md" data-en="Spec: docs/capability-api.md in the main repo">能力规范见主仓库 docs/capability-api.md</span></footer>
+</div>
+<script>
+'use strict';
+const SD=window.StarDock||null;
+let EN=(navigator.language||'').toLowerCase().startsWith('en');
+const $=id=>document.getElementById(id);
+const caps=()=>{try{return (SD&&SD.capabilities)?SD.capabilities()||{}:{}}catch(e){return{}}};
+const T=(zh,en)=>EN?en:zh;
+function applyLang(){
+  document.documentElement.lang=EN?'en':'zh-CN';
+  document.querySelectorAll('[data-zh]').forEach(el=>el.textContent=EN?el.dataset.en:el.dataset.zh);
+  $('langBtn').textContent=EN?'中文':'EN';render();
+}
+$('langBtn').onclick=()=>{EN=!EN;applyLang();};
+
+const CARDS=[
+ {id:'haptics',icon:'📳',zh:'触觉反馈',en:'Haptics',
+  dz:'六档原生触觉，点哪档震哪档。桌面无硬件时如实返回不支持。',
+  de:'Six native haptic styles. Desktops without hardware honestly report unsupported.',
+  btns:[['light','轻','Light'],['medium','中','Medium'],['heavy','重','Heavy'],['success','成功','Success'],['warning','警告','Warning'],['error','错误','Error']],
+  run:(v,out)=>{const ok=SD&&caps().haptics&&SD.haptics(v);out(ok?T('已触发 '+v,'Fired '+v):T('本平台不支持触觉（已如实降级）','Haptics unsupported here (honest fallback)'),!ok);}},
+ {id:'vibrate',icon:'〰️',zh:'振动模式',en:'Vibration',
+  dz:'毫秒级振动波形：短震、双击、心跳。',de:'Millisecond vibration patterns: tap, double, heartbeat.',
+  btns:[['60','短震','Tap'],['[60,60,60]','双击','Double'],['[90,70,90,220,90,70,90]','心跳','Heartbeat']],
+  run:(v,out)=>{const p=v.startsWith('[')?JSON.parse(v):+v;const ok=SD&&caps().vibrate&&SD.vibrate(p);out(ok?T('振动已发出','Vibration sent'):T('本平台不支持振动','Vibration unsupported here'),!ok);}},
+ {id:'keepAwake',icon:'☀️',zh:'屏幕常亮',en:'Keep awake',
+  dz:'专注、合奏、组局时屏幕不熄；离开页面宿主自动释放，绝不永久常亮。',
+  de:'Screen stays on for focus, ensemble or party hosting; the host releases it when you leave.',
+  btns:[['on','开启常亮','Keep on'],['off','关闭','Release']],
+  run:async(v,out)=>{if(!SD||!caps().keepAwake)return out(T('本平台不支持常亮','Keep-awake unsupported here'),1);
+    const ok=await SD.keepAwake(v==='on');out(ok?(v==='on'?T('常亮已开（离开本页自动释放）','Keep-awake on (auto-released on exit)'):T('常亮已关闭','Keep-awake off')):T('宿主拒绝了常亮请求','Host declined keep-awake'),!ok);}},
+ {id:'share',icon:'↗️',zh:'系统分享',en:'System share',
+  dz:'调起系统分享面板把星坞发给朋友；桌面端降级为复制文案。',
+  de:'Opens the system share sheet; on desktop it falls back to copying the text.',
+  btns:[['go','分享星坞','Share StarDock']],
+  run:async(v,out)=>{const payload={title:'星坞 StarDock',text:T('我在星坞能力台逐项试原生能力','Trying native capabilities in StarDock'),url:'https://xiaoyuzhou21.github.io/htmlshell-ios/'};
+    let ok=false;if(SD&&caps().share)ok=await SD.share(payload);
+    else if(navigator.share){try{await navigator.share(payload);ok=true;}catch(e){}}
+    out(ok?T('分享已发出','Shared'):T('分享未完成（取消或不支持）','Share not completed (cancelled or unsupported)'),!ok);}},
+ {id:'device',icon:'📱',zh:'设备快照',en:'Device snapshot',
+  dz:'平台、屏幕、触摸、安全区——不含任何唯一标识符。',
+  de:'Platform, screen, touch, safe area — no unique identifiers.',
+  btns:[['go','读取快照','Read snapshot']],
+  run:(v,out)=>{if(SD&&caps().device&&SD.device){out('<pre>'+esc(JSON.stringify(SD.device(),null,1))+'</pre>');}
+    else out('<pre>'+esc(JSON.stringify({platform:'web',userAgent:navigator.userAgent,language:navigator.language,
+      screen:{width:screen.width,height:screen.height,devicePixelRatio:devicePixelRatio},
+      touch:'ontouchstart'in window,maxTouchPoints:navigator.maxTouchPoints||0},null,1))+'</pre>');}},
+ {id:'openExternal',icon:'🧭',zh:'打开外链',en:'Open external',
+  dz:'用系统浏览器打开链接；只放行 http/https，其余协议一律拒绝。',
+  de:'Opens links in the system browser; only http/https is allowed.',
+  btns:[['https://github.com/xiaoyuzhou21/htmlshell-ios','打开主仓库','Open main repo'],['javascript:alert(1)','试 javascript:（应被拒）','Try javascript: (must refuse)']],
+  run:async(v,out)=>{let ok=false;if(SD&&caps().openExternal)ok=await SD.openExternal(v);
+    out(ok?T('已交给系统浏览器','Handed to system browser'):T('已拒绝：'+v,'Refused: '+v),!ok&&v.startsWith('http'));}},
+ {id:'lan',icon:'📡',zh:'局域网联机',en:'LAN multiplayer',
+  dz:'StarDockLAN 独立 API：同 Wi-Fi 组局、加密同步。旗舰派对 5 件与同步节拍都在用它。',
+  de:'The separate StarDockLAN API: same-Wi-Fi parties with encrypted sync, used by all flagship party titles.',
+  btns:[['go','探测联机层','Probe LAN layer']],
+  run:(v,out)=>{const lan=window.StarDockLAN;
+    out(lan?T('StarDockLAN 已注入：联机层可用（本台未声明 lan 权限，不真正组局）','StarDockLAN injected: LAN layer present (this deck does not declare lan, so no room is opened)')
+           :T('未注入 StarDockLAN（普通浏览器/PWA 无局域网发现，属预期降级）','No StarDockLAN here (browsers/PWA have no LAN discovery — expected fallback)'),!lan);}},
+ {id:'storage',icon:'💾',zh:'本机存储',en:'On-device storage',
+  dz:'数据只存本机、按配置隔离。点一下计数，关掉重开还在。',
+  de:'Data stays on-device, isolated per profile. Tap to count; it survives reopening.',
+  btns:[['inc','计数 +1','Count +1'],['reset','清零','Reset']],
+  run:(v,out)=>{let n=+(localStorage.getItem('capdeck-count')||0);
+    n=v==='reset'?0:n+1;localStorage.setItem('capdeck-count',n);
+    out(T('本机计数 = '+n+'（只存这台设备）','On-device count = '+n+' (this device only)'));}},
+ {id:'clipboard',icon:'📋',zh:'剪贴板',en:'Clipboard',
+  dz:'一键复制文本到系统剪贴板（已声明 clipboard 权限）。',
+  de:'Copy text to the system clipboard (clipboard permission declared).',
+  btns:[['go','复制星坞地址','Copy StarDock URL']],
+  run:async(v,out)=>{try{await navigator.clipboard.writeText('https://xiaoyuzhou21.github.io/htmlshell-ios/');
+    out(T('已复制，去任意 App 粘贴试试','Copied — paste it anywhere'));}
+    catch(e){out(T('复制被拒绝（权限或环境限制）','Copy refused (permission/environment)'),1);}}},
+ {id:'downloads',icon:'🖼️',zh:'导出文件',en:'File export',
+  dz:'现场生成一张折纸星空 PNG 并导出到系统（已声明 downloads 权限），离开星坞也能用。',
+  de:'Generates an origami-starfield PNG and exports it to the system (downloads permission declared).',
+  btns:[['go','生成并导出 PNG','Generate & export PNG']],
+  run:(v,out)=>{const c=document.createElement('canvas');c.width=1170;c.height=2532;const x=c.getContext('2d');
+    const g=x.createLinearGradient(0,0,0,2532);g.addColorStop(0,'#0b1e3a');g.addColorStop(.6,'#123a5e');g.addColorStop(1,'#0d2b45');
+    x.fillStyle=g;x.fillRect(0,0,1170,2532);
+    for(let i=0;i<420;i++){x.fillStyle='rgba(255,255,255,'+(.25+Math.random()*.75)+')';
+      x.beginPath();x.arc(Math.random()*1170,Math.random()*2532,Math.random()*2.6+.6,0,7);x.fill();}
+    x.save();x.translate(585,1120);x.scale(7.4,7.4);
+    x.beginPath();const pts=[[0,-46],[11,-13],[46,-13],[18,8],[28,42],[0,20],[-28,42],[-18,8],[-46,-13],[-11,-13]];
+    pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();
+    x.fillStyle='#ffe9a8';x.shadowColor='#ffd97a';x.shadowBlur=6;x.fill();x.restore();
+    x.fillStyle='rgba(255,255,255,.85)';x.font='600 44px sans-serif';x.textAlign='center';
+    x.fillText(T('星坞能力台 · 现场生成','StarDock Capability Deck'),585,1620);
+    c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);
+      a.download='stardock-capability.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+      out(T('PNG 已导出（1170×2532）','PNG exported (1170×2532)'));},'image/png');}},
+ {id:'gate',icon:'🛡️',zh:'权限闸演示',en:'Permission gate',
+  dz:'本台未声明 camera / microphone / location——点下面按钮，宿主应默认拒绝。这正是权限闸在工作：没声明，就拿不到。',
+  de:'This deck does not declare camera/microphone/location — tap below and the host should refuse by default. That is the permission gate working.',
+  btns:[['camera','试相机','Try camera'],['mic','试麦克风','Try microphone'],['geo','试定位','Try location']],
+  run:async(v,out)=>{try{
+      if(v==='geo'){await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{timeout:4000}));}
+      else{const s=await navigator.mediaDevices.getUserMedia(v==='camera'?{video:true}:{audio:true});
+        s.getTracks().forEach(t=>t.stop());}
+      out(T('⚠ 竟然放行了：请把这一项反馈给星坞（未声明不应放行）','⚠ Unexpectedly allowed: please report this to StarDock'),1);
+    }catch(e){out(T('已按预期拒绝（未声明权限，宿主默认拒绝）✓','Refused as expected (undeclared permission, host default-deny) ✓'));}}},
+ {id:'notify',icon:'🔔',zh:'通知状态',en:'Notifications',
+  dz:'已声明 notifications 权限；移动端暂无原生通知能力，状态如实显示，不假装能发。',
+  de:'Notifications permission declared; mobile has no native notification yet, shown honestly.',
+  btns:[['go','查看状态','Check status']],
+  run:(v,out)=>{const st=('Notification'in window)?Notification.permission:T('无 Notification API','No Notification API');
+    out(T('通知权限状态：','Notification permission: ')+st);}},
+];
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function badge(c){
+  const cap=caps();
+  if(c.id==='gate')return ['ok',T('默认拒绝','Default-deny')];
+  if(c.id==='lan')return window.StarDockLAN?['ok',T('已注入','Injected')]:['no',T('未注入','Absent')];
+  if(['storage','clipboard','downloads','notify'].includes(c.id))return ['ok',T('Web 标准','Web standard')];
+  return cap[c.id]?['ok',T('原生可用','Native')]:['no',T('不支持','Unsupported')];
+}
+function render(){
+  const cap=caps();
+  const nativeOn=Object.keys(cap).filter(k=>cap[k]).length;
+  $('hero').innerHTML=SD&&SD.available
+    ?T('宿主已注入 <b>window.StarDock</b>（平台 '+(SD.platform||'?')+'，API v'+(SD.version??'?')+'）：<b>'+nativeOn+' 项原生能力可用</b>。下面逐项真试——星坞不是浏览器套壳，证据在这里。',
+        'Host injected <b>window.StarDock</b> (platform '+(SD.platform||'?')+', API v'+(SD.version??'?')+'): <b>'+nativeOn+' native capabilities available</b>. Try each one below.')
+    :T('当前是<b>普通浏览器 / PWA</b>：没有 window.StarDock，原生项如实显示不支持，Web 标准项照常可用。装上星坞打开本台，全部点亮。',
+        'This is a <b>plain browser / PWA</b>: no window.StarDock, native items honestly show unsupported, web-standard items still work. Open this deck inside StarDock to light them all.');
+  $('grid').innerHTML=CARDS.map((c,i)=>{const b=badge(c);return `<section class="card">
+    <h2>${c.icon} ${EN?c.en:c.zh}<span class="badge ${b[0]}">${b[1]}</span></h2>
+    <p>${EN?c.de:c.dz}</p>
+    <div class="row">${c.btns.map(x=>`<button data-card="${i}" data-v="${esc(x[0])}">${EN?x[2]:x[1]}</button>`).join('')}</div>
+    <div class="out" id="out-${c.id}" aria-live="polite"></div></section>`;}).join('');
+  document.querySelectorAll('[data-card]').forEach(btn=>btn.onclick=()=>{
+    const c=CARDS[+btn.dataset.card],el=$('out-'+c.id);
+    const out=(msg,err)=>{el.innerHTML=msg;el.className='out'+(err?' err':'');};
+    try{const r=c.run(btn.dataset.v,out);if(r&&r.catch)r.catch(e=>out(String(e&&e.message||e),1));}
+    catch(e){out(String(e&&e.message||e),1);}
+  });
+}
+applyLang();
+</script></body></html>

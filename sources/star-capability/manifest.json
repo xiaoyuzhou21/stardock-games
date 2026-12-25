@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "id": "com.xiaoyuzhou21.star-capability",
+  "name": "星坞能力台",
+  "version": "1.0.0",
+  "author": "xiaoyuzhou21",
+  "description": "原生能力体检台：触觉六档、振动、屏幕常亮、系统分享、设备快照、外链闸、联机层探测、本机存储、剪贴板、PNG 导出、权限闸演示逐项真试，不支持如实降级。",
+  "icon": "icon.svg",
+  "entry": "index.html",
+  "permissions": ["storage", "clipboard", "downloads", "notifications"],
+  "lan": {"supported": false, "required": false, "protocol": "stardock-lan/1"},
+  "themeColor": "#0b1e3a",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "provenance": {"author": "xiaoyuzhou21", "officialSource": "https://github.com/xiaoyuzhou21/stardock-games"}
+}
