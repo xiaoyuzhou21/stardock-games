@@ -1,6 +1,6 @@
 # 星坞精选 StarDock Games
 
-星坞 StarDock 精选游戏与内容包收集，`.stardock` 格式下载与投稿上传。
+星坞 StarDock 精选游戏与内容包收集，`.stardock` 格式下载。出于安全原因，公开上传与投稿审核通道已关闭展示，精选内容仅通过官方渠道发布。
 
 **在线精选库：https://xiaoyuzhou21.github.io/stardock-games/**（扫码或点「一键导入星坞」）
 
@@ -22,10 +22,6 @@
 | 8 | 星轨习惯 | 高频工具 | v1.1.0 | [packages/star-habit.stardock](packages/star-habit.stardock) |
 | 9 | 星坞同步节拍 | 原生能力展示 | v1.1.0 | [packages/sync-metronome.stardock](packages/sync-metronome.stardock) |
 | 10 | 星坞能力台 | 原生能力展示 | v1.0.0 | [packages/star-capability.stardock](packages/star-capability.stardock) |
-
-## 联邦目录：任何人可托管精选源
-
-官方精选只是默认源。任何人把 `catalog.json` + `.stardock` 包放在任意静态 HTTPS 托管上，用户在星坞精选页粘贴源 URL 即可订阅/退订（订阅列表只存本机）；官方只做审核推荐与安全标记（[marks.json](marks.json)：🏅官方精选 / ✅官方审核推荐 / 🔒身份已验证 / ⚠️已知风险），不做唯一货架。开自己的源：[federation-template/](federation-template/README.md)（含 Ed25519 目录签名工具 `tools/sign-catalog.mjs`）；先看已走完审核的示范源 [examples/third-party-source/](examples/third-party-source/README.md)，申请审核推荐走 [docs/source-review.md](docs/source-review.md)（自动校验 `tools/review-source.py` + 人工清单，结论公开）。官方 catalog/marks 的签名机制与公钥登记见 [docs/official-signing.md](docs/official-signing.md) 与 [keys/official.pub.json](keys/official.pub.json)。完整协议见主仓库 docs/flagship-federation.md。
 
 ## 精选内容（29 件）
 
@@ -72,29 +68,20 @@ GitHub 在国内可能不稳定（时快时慢、偶尔打不开）。目录与�
 - 星坞安装源镜像：`https://cdn.jsdelivr.net/gh/xiaoyuzhou21/htmlshell-ios@main/apps.json`
 - 完整说明与 Cloudflare Pages 备选方案：主仓库 [docs/china-access.md](https://github.com/xiaoyuzhou21/htmlshell-ios/blob/main/docs/china-access.md)
 
-## 投稿上传
+## 发布渠道
 
-官方默认 `.stardock` 格式（ZIP + `manifest.json`，规范见主仓库 docs）。只有 HTML 也欢迎投稿，建议用主仓库 `tools/pack-stardock` 打包后提交。
-
-两种投稿方式：
-
-1. **Issue 投稿**：开「投稿」Issue，附 `.stardock` 包或 HTML 与说明，维护者审核打包入选。
-2. **PR 投稿**：把包放进 `packages/`、图标放进 `icons/`、在 `catalog.json` 登记一条，发 PR；CI 自动校验 manifest、权限、哈希、大小与基础安全扫描，审核通过合并入选。
-
-详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+出于安全原因，公开上传与投稿审核通道已关闭展示，不接受 Issue/PR 投稿；精选内容仅通过官方渠道发布。
 
 ## 版权与授权
 
-- 投稿者须保证作品为自有权利或已获授权；投稿即同意在本库以标注作者的方式分发。
 - 星坞与本库官方内容：个人自用免费，商业使用需联系作者 xiaoyuzhou21 交涉取得书面授权（PolyForm Noncommercial 1.0.0）。
-- 第三方投稿内容版权归投稿者，授权口径以其 manifest `license` 字段为准；商业使用前请联系对应作者。
+- 内容版权归各自作者，授权口径以其 manifest `license` 字段为准；商业使用前请联系对应作者。
 - 侵权举报：开「侵权下架」Issue，核实后下架并从 catalog 移除。
 
 ---
 
 # StarDock Games (English)
 
-Curated games and content packs for StarDock, in `.stardock` format — download and submit.
+Curated games and content packs for StarDock, in `.stardock` format — download only. For security reasons, public upload and submission/review channels are closed; curated content is published through official channels only.
 Gallery: https://xiaoyuzhou21.github.io/stardock-games/ · App: https://github.com/xiaoyuzhou21/htmlshell-ios
-Submit via Issue or PR (see CONTRIBUTING.md); CI validates manifest, permissions, hash, size and basic safety checks.
 Official content: free for personal use; commercial use requires written authorization from xiaoyuzhou21.
