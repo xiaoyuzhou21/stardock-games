@@ -1,0 +1,13 @@
+name: 侵权下架 / Takedown
+description: 举报侵权内容
+title: "[下架] "
+labels: ["takedown"]
+body:
+  - type: input
+    id: pack
+    attributes: {label: 涉及的内容包名称}
+    validations: {required: true}
+  - type: textarea
+    id: proof
+    attributes: {label: 权利证明与说明}
+    validations: {required: true}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星坞精选 StarDock Games</title>
+<style>
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#eef4ff;background:radial-gradient(1000px 600px at 20% -10%,#2a4a8f,transparent),radial-gradient(800px 500px at 90% 0,#14532d55,transparent),linear-gradient(160deg,#0b1e3f,#071228);min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:32px 18px 60px}
+h1{font-size:34px;margin:8px 0}.sub{color:#b9c9e8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:24px}
+.card{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.28);border-radius:24px;padding:18px;backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.card img{width:64px;height:64px;border-radius:16px}
+.card h3{margin:10px 0 4px}.meta{color:#a9bde0;font-size:13px}.desc{color:#d7e3f8;font-size:14px;line-height:1.55}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;background:rgba(125,240,200,.18);color:#9df0d2;font-size:12px;margin-right:6px}
+.btn{display:inline-block;margin:12px 8px 0 0;padding:10px 16px;border-radius:14px;text-decoration:none;font-weight:600}
+.primary{background:linear-gradient(135deg,#ffe9a8,#ffc46b);color:#4a3200}.ghost{border:1px solid rgba(255,255,255,.4);color:#eef4ff}
+a{color:#9df0d2}footer{margin-top:36px;color:#8fa5c9;font-size:13px;line-height:1.7}
+</style></head><body><div class="wrap">
+<h1>⭐ 星坞精选</h1>
+<p class="sub">StarDock 精选游戏与内容包 · .stardock 格式 · 下载后用星坞打开，或点一键导入<br>
+没有星坞？<a href="https://xiaoyuzhou21.github.io/htmlshell-ios/">先安装星坞 App</a> · <a href="https://github.com/xiaoyuzhou21/stardock-games/issues/new/choose">投稿上传你的游戏</a></p>
+<div class="grid" id="grid">加载中…</div>
+<footer>个人自用免费，商业使用需联系作者 xiaoyuzhou21 交涉取得书面授权。投稿作品版权归投稿者，侵权举报见仓库 Issue 模板。<br>
+Free for personal use; commercial use requires written authorization.</footer>
+</div><script>
+fetch('../catalog.json').then(r=>r.json()).then(c=>{
+ document.getElementById('grid').innerHTML=c.apps.map(a=>`
+ <div class="card"><img src="${a.icon}" alt="">
+ <h3>${a.name}</h3><div class="meta">${a.author} · v${a.version} · ${(a.size/1024).toFixed(0)} KB</div>
+ <p class="desc">${a.description}</p>
+ ${a.lan&&a.lan.supported?'<span class="tag">局域网联机</span>':''}${a.permissions.map(p=>`<span class="tag">${p}</span>`).join('')}
+ <br><a class="btn primary" href="stardock://import?url=${encodeURIComponent(a.downloadURL)}">一键导入星坞</a>
+ <a class="btn ghost" href="${a.downloadURL}">下载 .stardock</a></div>`).join('');
+}).catch(e=>{document.getElementById('grid').textContent='目录加载失败：'+e});
+</script></body></html>

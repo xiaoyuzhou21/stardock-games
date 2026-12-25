@@ -1,0 +1,33 @@
+name: 投稿 / Submit a pack
+description: 投稿游戏或内容包到星坞精选
+title: "[投稿] "
+labels: ["submission"]
+body:
+  - type: input
+    id: name
+    attributes: {label: 名称, placeholder: 我的游戏}
+    validations: {required: true}
+  - type: input
+    id: author
+    attributes: {label: 作者}
+    validations: {required: true}
+  - type: textarea
+    id: desc
+    attributes: {label: 简介与玩法}
+    validations: {required: true}
+  - type: dropdown
+    id: lan
+    attributes: {label: 是否支持局域网联机, options: ["不支持", "支持（可选）", "必须联机"]}
+  - type: textarea
+    id: file
+    attributes:
+      label: 附件
+      description: 把 .stardock 包（或 HTML/ZIP）拖到这里上传；官方默认 .stardock 格式
+    validations: {required: true}
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: 版权声明
+      options:
+        - label: 作品为本人原创或已获授权，同意标注作者在本库分发
+          required: true

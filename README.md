@@ -1,0 +1,47 @@
+# 星坞精选 StarDock Games
+
+星坞 StarDock 精选游戏与内容包收集，`.stardock` 格式下载与投稿上传。
+
+**在线精选库：https://xiaoyuzhou21.github.io/stardock-games/**（扫码或点「一键导入星坞」）
+
+星坞 App 下载与安装：https://xiaoyuzhou21.github.io/htmlshell-ios/ ｜ 主仓库：https://github.com/xiaoyuzhou21/htmlshell-ios
+
+## 首批精选
+
+| 名称 | 作者 | 联机 | 下载 |
+|---|---|---|---|
+| 折星合成 | 星坞 StarDock 示例库 | — | [packages/star-merge.stardock](packages/star-merge.stardock) |
+| 专注舱 · 番茄钟 | 星坞 StarDock 示例库 | — | [packages/focus-cabin.stardock](packages/focus-cabin.stardock) |
+| 星光抢答王 | 星坞 StarDock 示例库 | ✅ 同 Wi-Fi | [packages/lan-quiz.stardock](packages/lan-quiz.stardock) |
+| 折纸星空 | 星坞 StarDock 示例库 | — | [packages/origami-starfield.stardock](packages/origami-starfield.stardock) |
+| 星坞你画我猜 | xiaoyuzhou21 | ✅ 同 Wi-Fi | [packages/draw-guess.stardock](packages/draw-guess.stardock) |
+| 星坞同步节拍 | xiaoyuzhou21 | ✅ 同 Wi-Fi | [packages/sync-metronome.stardock](packages/sync-metronome.stardock) |
+
+机器可读目录：[catalog.json](catalog.json)（名称/作者/版本/图标/下载/权限/联机标记/哈希）。
+
+## 投稿上传
+
+官方默认 `.stardock` 格式（ZIP + `manifest.json`，规范见主仓库 docs）。只有 HTML 也欢迎投稿，建议用主仓库 `tools/pack-stardock` 打包后提交。
+
+两种投稿方式：
+
+1. **Issue 投稿**：开「投稿」Issue，附 `.stardock` 包或 HTML 与说明，维护者审核打包入选。
+2. **PR 投稿**：把包放进 `packages/`、图标放进 `icons/`、在 `catalog.json` 登记一条，发 PR；CI 自动校验 manifest、权限、哈希、大小与基础安全扫描，审核通过合并入选。
+
+详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+## 版权与授权
+
+- 投稿者须保证作品为自有权利或已获授权；投稿即同意在本库以标注作者的方式分发。
+- 星坞与本库官方内容：个人自用免费，商业使用需联系作者 xiaoyuzhou21 交涉取得书面授权（PolyForm Noncommercial 1.0.0）。
+- 第三方投稿内容版权归投稿者，授权口径以其 manifest `license` 字段为准；商业使用前请联系对应作者。
+- 侵权举报：开「侵权下架」Issue，核实后下架并从 catalog 移除。
+
+---
+
+# StarDock Games (English)
+
+Curated games and content packs for StarDock, in `.stardock` format — download and submit.
+Gallery: https://xiaoyuzhou21.github.io/stardock-games/ · App: https://github.com/xiaoyuzhou21/htmlshell-ios
+Submit via Issue or PR (see CONTRIBUTING.md); CI validates manifest, permissions, hash, size and basic safety checks.
+Official content: free for personal use; commercial use requires written authorization from xiaoyuzhou21.
