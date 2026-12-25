@@ -1,0 +1,71 @@
+{
+ "formatVersion": 1,
+ "name": "星尘工坊精选（示范第三方源）",
+ "description": "联邦生态的示范第三方源：由独立目录托管、独立签名，走完官方审核流程后列入 marks.json 审核推荐。真实第三方照此模板自建源即可，托管位置不限于本仓库。",
+ "homepage": "https://github.com/xiaoyuzhou21/stardock-games/tree/main/examples/third-party-source",
+ "official": false,
+ "publisher": {
+  "name": "星尘工坊（示范第三方）",
+  "homepage": "https://github.com/xiaoyuzhou21/stardock-games/tree/main/examples/third-party-source",
+  "contact": "https://github.com/xiaoyuzhou21/stardock-games/issues"
+ },
+ "updatedAt": "2026-12-26T00:00:00Z",
+ "apps": [
+  {
+   "id": "org.stardust-workshop.stardust-breath",
+   "slug": "stardust-breath",
+   "name": "星尘呼吸",
+   "author": "星尘工坊（示范第三方）",
+   "version": "1.0.0",
+   "description": "四拍呼吸练习：圆环随吸气—屏息—呼气—停顿缩放，轮次只存本机，离线可用，无网络。",
+   "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/examples/third-party-source/icons/stardust-breath.svg",
+   "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/examples/third-party-source/packages/stardust-breath.stardock",
+   "size": 2114,
+   "sha256": "898868635ad6e3f2a99c0cb4361f7935a68c94423887d023538a98a6a72c93c1",
+   "permissions": [
+    "storage"
+   ],
+   "lan": {
+    "protocol": "stardock-lan/1",
+    "required": false,
+    "supported": false
+   },
+   "license": "MIT",
+   "featured": true,
+   "provenance": {
+    "author": "星尘工坊（示范第三方）",
+    "source": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/examples/third-party-source/catalog.json"
+   }
+  },
+  {
+   "id": "org.stardust-workshop.paper-star-note",
+   "slug": "paper-star-note",
+   "name": "纸星签",
+   "author": "星尘工坊（示范第三方）",
+   "version": "1.0.0",
+   "description": "点一下折出一颗纸星，配一句今日小签。纯本机随机，无权限、无网络、离线可用。",
+   "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/examples/third-party-source/icons/paper-star-note.svg",
+   "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/examples/third-party-source/packages/paper-star-note.stardock",
+   "size": 2055,
+   "sha256": "bb66b6859d1f61a1581c99777cc2acb8cb6f4d16531273c15f4ed9452a88d654",
+   "permissions": [],
+   "lan": {
+    "protocol": "stardock-lan/1",
+    "required": false,
+    "supported": false
+   },
+   "license": "MIT",
+   "featured": true,
+   "provenance": {
+    "author": "星尘工坊（示范第三方）",
+    "source": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/examples/third-party-source/catalog.json"
+   }
+  }
+ ],
+ "signature": {
+  "alg": "Ed25519",
+  "publicKey": "MCowBQYDK2VwAyEAieaOnF5XpQRl89cpL5k7lwpQgwspYx7XT1u6ECOuKDY=",
+  "value": "aCTYhFe7usHHpf8y1nx5JxTDPacKDMT3GEIfkq7e7NOTXpzpQ4dI+CFnYqb0Q0jfaCxe3veqyVffEQO56hAmAg==",
+  "signedAt": "2026-12-25T17:03:50.294Z"
+ }
+}

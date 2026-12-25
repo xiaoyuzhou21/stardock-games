@@ -1,0 +1,32 @@
+name: Third-party source auto-check
+# 第三方源审核的机器关：对申请源跑 tools/review-source.py，报告存为 artifact。
+# 人工清单见 docs/source-review.md；自动校验通过不等于审核通过。
+on:
+  workflow_dispatch:
+    inputs:
+      source_url:
+        description: "第三方源 catalog.json 的 https URL"
+        required: true
+        type: string
+      fetch_packages:
+        description: "下载包做哈希/manifest/扫描校验"
+        required: false
+        type: boolean
+        default: true
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Auto-check source
+        run: |
+          EXTRA=""
+          if [ "${{ inputs.fetch_packages }}" = "true" ]; then EXTRA="--fetch-packages"; fi
+          python3 tools/review-source.py "${{ inputs.source_url }}" $EXTRA --report review-report.md | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-review-report
+          path: review-report.md

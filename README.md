@@ -25,7 +25,7 @@
 
 ## 联邦目录：任何人可托管精选源
 
-官方精选只是默认源。任何人把 `catalog.json` + `.stardock` 包放在任意静态 HTTPS 托管上，用户在星坞精选页粘贴源 URL 即可订阅/退订（订阅列表只存本机）；官方只做审核推荐与安全标记（[marks.json](marks.json)：🏅官方精选 / ✅官方审核推荐 / 🔒身份已验证 / ⚠️已知风险），不做唯一货架。开自己的源：[federation-template/](federation-template/README.md)（含 Ed25519 目录签名工具 `tools/sign-catalog.mjs`）。完整协议见主仓库 docs/flagship-federation.md。
+官方精选只是默认源。任何人把 `catalog.json` + `.stardock` 包放在任意静态 HTTPS 托管上，用户在星坞精选页粘贴源 URL 即可订阅/退订（订阅列表只存本机）；官方只做审核推荐与安全标记（[marks.json](marks.json)：🏅官方精选 / ✅官方审核推荐 / 🔒身份已验证 / ⚠️已知风险），不做唯一货架。开自己的源：[federation-template/](federation-template/README.md)（含 Ed25519 目录签名工具 `tools/sign-catalog.mjs`）；先看已走完审核的示范源 [examples/third-party-source/](examples/third-party-source/README.md)，申请审核推荐走 [docs/source-review.md](docs/source-review.md)（自动校验 `tools/review-source.py` + 人工清单，结论公开）。官方 catalog/marks 的签名机制与公钥登记见 [docs/official-signing.md](docs/official-signing.md) 与 [keys/official.pub.json](keys/official.pub.json)。完整协议见主仓库 docs/flagship-federation.md。
 
 ## 精选内容（29 件）
 

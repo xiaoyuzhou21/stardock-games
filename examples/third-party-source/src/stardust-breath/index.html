@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>星尘呼吸</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:linear-gradient(160deg,#0b1e3a,#173d63);color:#fff;font-family:-apple-system,"PingFang SC",sans-serif;padding:24px}
+#orb{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7d6,#ffd98a 55%,#e8a94e);box-shadow:0 0 60px rgba(255,217,138,.55);transition:transform 4s ease-in-out}
+h1{font-size:24px;margin:0}#phase{font-size:17px;opacity:.9;min-height:24px}
+button{padding:13px 34px;border:0;border-radius:999px;background:#ffe9a8;color:#5b4300;font-size:16px;font-weight:700;cursor:pointer}
+.meta{font-size:13px;opacity:.75}
+</style></head><body>
+<h1>✦ 星尘呼吸</h1><div id="orb"></div><div id="phase">点开始，跟着圆环呼吸</div>
+<button id="btn">开始</button><div class="meta" id="count"></div>
+<script>
+'use strict';
+const phases=[['吸气…',1.35],['屏息',1.35],['呼气…',0.8],['停顿',0.8]];
+let timer=null,round=Number(localStorage.getItem('stardust-breath-rounds')||0);
+const orb=document.getElementById('orb'),phase=document.getElementById('phase'),
+      btn=document.getElementById('btn'),count=document.getElementById('count');
+function show(){count.textContent='累计完成 '+round+' 轮（只存本机）';}
+show();
+btn.onclick=()=>{
+ if(timer){clearInterval(timer);timer=null;btn.textContent='开始';phase.textContent='已暂停';orb.style.transform='scale(1)';return;}
+ btn.textContent='暂停';let i=0;
+ const step=()=>{const [label,scale]=phases[i%4];phase.textContent=label;orb.style.transform='scale('+scale+')';
+  if(i%4===3){round++;localStorage.setItem('stardust-breath-rounds',String(round));show();}i++;};
+ step();timer=setInterval(step,4000);
+};
+</script></body></html>

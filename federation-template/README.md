@@ -20,6 +20,6 @@ node tools/sign-catalog.mjs verify catalog.json
 
 ## 申请官方审核推荐
 
-源稳定运行后，到本仓库开 Issue 提交源 URL 申请「✅ 官方审核推荐」。审核按公开清单核查：能运行、离线或降级明确、权限与行为一致、无数据外传/广告跳转、版权清楚；结论与日期公开写入 `marks.json`。未审核不等于危险，审核推荐不等于保证安全。
+源稳定运行后，先本地跑自动校验 `python3 tools/review-source.py <你的catalog URL> --fetch-packages` 过机器关，再到本仓库开「申请官方审核推荐」Issue。审核按公开清单核查（[docs/source-review.md](../docs/source-review.md)）：能运行、离线或降级明确、权限与行为一致、无数据外传/广告跳转、版权清楚；结论与日期公开写入 `marks.json`。未审核不等于危险，审核推荐不等于保证安全。已走完流程的示范源：[examples/third-party-source/](../examples/third-party-source/README.md)。
 
 完整协议：主仓库 `docs/flagship-federation.md`。

@@ -1,0 +1,44 @@
+name: Sign official catalog & marks
+# 官方签名：私钥只存 GitHub Secrets（STARDOCK_OFFICIAL_SIGNING_KEY），
+# 经环境变量传给签名工具，不落盘、不打印。未配置 Secret 时警告退出（过渡期）。
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [catalog.json, marks.json, keys/official.pub.json]
+permissions:
+  contents: write
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "20"}
+      - name: Sign with official key (if secret configured)
+        env:
+          STARDOCK_SIGNING_KEY_PEM: ${{ secrets.STARDOCK_OFFICIAL_SIGNING_KEY }}
+        run: |
+          if [ -z "$STARDOCK_SIGNING_KEY_PEM" ]; then
+            echo "::warning::STARDOCK_OFFICIAL_SIGNING_KEY 未配置：官方目录/标记暂未签名（过渡期）。作者保管流程见 docs/official-signing.md"
+            exit 0
+          fi
+          PUB=$(python3 -c "import json;print(json.load(open('keys/official.pub.json'))['publicKey'] or '')")
+          if [ -z "$PUB" ]; then
+            echo "::error::keys/official.pub.json 尚无登记公钥，先完成密钥仪式并提交公钥"
+            exit 1
+          fi
+          node tools/sign-catalog.mjs sign-env catalog.json
+          node tools/sign-catalog.mjs sign-env marks.json
+          node tools/sign-catalog.mjs verify catalog.json "$PUB"
+          node tools/sign-catalog.mjs verify marks.json "$PUB"
+      - name: Commit signatures back
+        run: |
+          if git diff --quiet -- catalog.json marks.json; then
+            echo "签名无变化，不提交"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog.json marks.json
+          git commit -m "chore: 官方 catalog/marks Ed25519 签名 [skip ci]"
+          git push

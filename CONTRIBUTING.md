@@ -19,4 +19,4 @@
 
 ## 联邦源：不投稿也能被订阅
 
-不想进官方精选也可以自建源：复制 `federation-template/` 的 `catalog.json`，把包与图标放任意静态 HTTPS 托管，用户在星坞精选页粘贴你的源 URL 即可订阅。官方只做审核推荐与安全标记（`marks.json`），不审核上架资格。源稳定后可开 Issue 申请「✅ 官方审核推荐」，审核结论与日期公开。详见 [federation-template/README.md](federation-template/README.md)。
+不想进官方精选也可以自建源：复制 `federation-template/` 的 `catalog.json`，把包与图标放任意静态 HTTPS 托管，用户在星坞精选页粘贴你的源 URL 即可订阅。官方只做审核推荐与安全标记（`marks.json`），不审核上架资格。源稳定后可开「申请官方审核推荐」Issue：先过自动校验（`python3 tools/review-source.py <源URL> --fetch-packages`），再按人工清单核查，结论与日期公开写入 `marks.json`。完整流程与清单见 [docs/source-review.md](docs/source-review.md)，示范源见 [examples/third-party-source/](examples/third-party-source/README.md)。

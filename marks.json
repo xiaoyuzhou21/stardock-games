@@ -3,9 +3,20 @@
  "name": "星坞官方审核推荐与安全标记名单",
  "issuer": "xiaoyuzhou21 / 星坞 StarDock",
  "officialSource": "https://github.com/xiaoyuzhou21/stardock-games",
- "updatedAt": "2026-12-25T14:45:00Z",
+ "updatedAt": "2026-12-26T00:00:00Z",
  "policy": "https://github.com/xiaoyuzhou21/htmlshell-ios/blob/main/docs/flagship-federation.md",
- "notes": "四级标记：official=官方精选（只出现在官方源）；reviewed=官方审核推荐（第三方源/包经官方核查，附日期与结论）；verified=身份已验证（源目录 Ed25519 签名有效且公钥与用户首次订阅时钉扎一致，不代表内容安全）；revoked=已知风险/已撤销（附理由与证据链接）。未审核不等于危险，审核推荐不等于保证安全。当前 reviewed/revoked 为空表示暂无第三方源通过审核、暂无撤销记录，不是遗漏。",
- "reviewed": [],
+ "notes": "四级标记：official=官方精选（只出现在官方源）；reviewed=官方审核推荐（第三方源/包经官方核查，附日期与结论）；verified=身份已验证（源目录 Ed25519 签名有效且公钥与用户首次订阅时钉扎一致，不代表内容安全）；revoked=已知风险/已撤销（附理由与证据链接）。未审核不等于危险，审核推荐不等于保证安全。reviewed 首条为示范第三方源（独立目录+独立签名走完审核流程的实证，明确标注示范，不冒充真实外部第三方）；revoked 为空表示暂无撤销记录。",
+ "reviewed": [
+  {
+   "sourceURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/examples/third-party-source/catalog.json",
+   "name": "星尘工坊精选（示范第三方源）",
+   "publisher": "星尘工坊（示范第三方）",
+   "date": "2026-12-26",
+   "reviewer": "星坞官方（仓库维护流程）",
+   "conclusion": "通过：自动校验 FAIL 0/WARN 0，人工清单 H1-H5 通过、H6 示范局限公开标注；目录 Ed25519 签名有效。",
+   "evidenceURL": "https://github.com/xiaoyuzhou21/stardock-games/blob/main/examples/third-party-source/REVIEW.md",
+   "demonstration": true
+  }
+ ],
  "revoked": []
 }

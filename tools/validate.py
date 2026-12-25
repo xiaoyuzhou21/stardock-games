@@ -109,6 +109,9 @@ try:
                 err(f"marks.json {key} 条目缺 date（审核/撤销日期须公开）")
             if key == "revoked" and not (item.get("reason") and item.get("evidenceURL")):
                 err("marks.json revoked 条目须附 reason 与 evidenceURL")
+            if key == "reviewed" and not (item.get("reviewer") and item.get("conclusion")
+                                          and str(item.get("evidenceURL", "")).startswith("https://")):
+                err("marks.json reviewed 条目须附 reviewer/conclusion/evidenceURL(https)（结论公开）")
 except FileNotFoundError:
     err("缺 marks.json 标记名单")
 
@@ -184,7 +187,82 @@ if sig is not None:
         except Exception as e:
             err(f"catalog 签名解析失败: {e}")
 
+# --- 通用签名校验（catalog/marks/示范源共用） ---
+def check_signature(doc, label, expect_pub=None):
+    sig = doc.get("signature")
+    if sig is None:
+        return None
+    if sig.get("alg") != "Ed25519":
+        err(f"{label} signature.alg 须为 Ed25519"); return None
+    if expect_pub and sig.get("publicKey") != expect_pub:
+        err(f"{label} 签名公钥与登记公钥不一致")
+    try:
+        raw_pub = base64.b64decode(sig["publicKey"])[-32:]
+        body = {k: v for k, v in doc.items() if k != "signature"}
+        if not _ed25519_verify(raw_pub, _canonical(body).encode("utf-8"),
+                               base64.b64decode(sig["value"])):
+            err(f"{label} Ed25519 签名验签失败")
+    except Exception as e:
+        err(f"{label} 签名解析失败: {e}")
+    return sig.get("publicKey")
+
+# --- 官方公钥登记：pending-custody 时官方文件必须未签名冒充；active 时必须已签名且公钥一致 ---
+try:
+    registry = json.load(open(os.path.join(ROOT, "keys", "official.pub.json")))
+    status = registry.get("status")
+    if status not in ("pending-custody", "active"):
+        err("keys/official.pub.json status 须为 pending-custody/active")
+    if status == "active":
+        pub_key = registry.get("publicKey")
+        if not pub_key:
+            err("官方登记 status=active 但缺 publicKey")
+        else:
+            fp = hashlib.sha256(base64.b64decode(pub_key)).hexdigest()
+            if registry.get("fingerprintSha256") != fp:
+                err("官方登记指纹与公钥不符")
+            if check_signature(catalog, "catalog", pub_key) is None:
+                err("官方公钥已登记但 catalog 未签名（CI 签名未跑或 Secret 未配置）")
+            if check_signature(marks, "marks", pub_key) is None:
+                err("官方公钥已登记但 marks 未签名")
+    else:
+        # 过渡期：允许未签名，但若已签名必须验签通过（防假签名混入）
+        check_signature(catalog, "catalog")
+        check_signature(marks, "marks")
+except FileNotFoundError:
+    err("缺 keys/official.pub.json 官方公钥登记")
+
+# --- 示范第三方源：独立目录、非官方、已签名、包哈希一致、已列入 reviewed ---
+demo_dir = os.path.join(ROOT, "examples", "third-party-source")
+try:
+    demo = json.load(open(os.path.join(demo_dir, "catalog.json")))
+    if demo.get("official") is not False:
+        err("示范源 official 必须为 false")
+    if check_signature(demo, "示范源") is None:
+        err("示范源必须带 Ed25519 签名（身份已验证实证）")
+    demo_url = ("https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/"
+                "main/examples/third-party-source/catalog.json")
+    if not any(i.get("sourceURL") == demo_url for i in marks.get("reviewed", [])):
+        err("示范源未列入 marks.json reviewed（审核实证缺失）")
+    for app in demo.get("apps", []):
+        slug = app.get("slug", "?")
+        path = os.path.join(demo_dir, "packages", f"{slug}.stardock")
+        if not os.path.exists(path):
+            err(f"示范源 {slug}: 包文件缺失"); continue
+        data = open(path, "rb").read()
+        if app.get("size") != len(data):
+            err(f"示范源 {slug}: size 与实际不符")
+        if app.get("sha256") != hashlib.sha256(data).hexdigest():
+            err(f"示范源 {slug}: sha256 不符")
+        z = zipfile.ZipFile(path)
+        m = json.loads(z.read("manifest.json"))
+        if set(m.get("permissions", [])) != set(app.get("permissions", [])):
+            err(f"示范源 {slug}: catalog 权限与 manifest 不一致")
+except FileNotFoundError:
+    err("缺 examples/third-party-source 示范第三方源")
+
+
 if errors:
     print("校验失败:"); [print(" -", e) for e in errors]; sys.exit(1)
 print(f"校验通过: {len(seen)} 个内容包（旗舰 {len(flagships)} 件 party5/tool3/native2，"
-      f"marks reviewed={len(marks.get('reviewed', []))} revoked={len(marks.get('revoked', []))}）")
+      f"marks reviewed={len(marks.get('reviewed', []))} revoked={len(marks.get('revoked', []))}，"
+      f"官方签名状态={registry.get('status')}，示范源 {len(demo.get('apps', []))} 件已签名）")

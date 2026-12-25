@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>纸星签</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:linear-gradient(160deg,#141f42,#27406e);color:#fff;font-family:-apple-system,"PingFang SC",sans-serif;padding:24px;text-align:center}
+#star{font-size:96px;line-height:1;filter:drop-shadow(0 10px 30px rgba(255,217,138,.45));transition:transform .5s}
+h1{font-size:24px;margin:0}#note{font-size:17px;line-height:1.7;min-height:52px;max-width:320px}
+button{padding:13px 34px;border:0;border-radius:999px;background:#ffe9a8;color:#5b4300;font-size:16px;font-weight:700;cursor:pointer}
+.meta{font-size:13px;opacity:.7}
+</style></head><body>
+<h1>纸星签</h1><div id="star">☆</div><div id="note">点下面，折一颗今天的纸星。</div>
+<button id="btn">折一颗</button><div class="meta">纯本机运行 · 无权限 · 无网络</div>
+<script>
+'use strict';
+const notes=['慢一点，也是在往前走。','今天适合把小事做完。','给想念的人发一句话吧。',
+ '先喝水，再决定。','留十分钟给窗外的天。','做完这一件，就休息。',
+ '不确定的事，明天再看一遍。','把好运分给身边的人一半。'];
+const star=document.getElementById('star'),note=document.getElementById('note');
+document.getElementById('btn').onclick=()=>{
+ star.textContent='★';
+ star.style.transform='rotate('+(Math.random()*40-20)+'deg) scale(1.12)';
+ note.textContent=notes[Math.floor(Math.random()*notes.length)];
+};
+</script></body></html>
