@@ -745,7 +745,11 @@
    "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/cloudfield.stardock",
    "size": 8337472,
    "sha256": "e7a975e9cf2405adfef652c566d32a594aa09974d1740d56e3113efe3df52a79",
-   "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/cloudfield.svg"
+   "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/cloudfield.svg",
+   "flagship": {
+    "category": "party",
+    "rank": 99
+   }
   }
  ],
  "official": true,
@@ -756,6 +760,6 @@
   "homepage": "https://github.com/xiaoyuzhou21/htmlshell-ios",
   "contact": "https://github.com/xiaoyuzhou21/stardock-games/issues"
  },
- "updatedAt": "2026-12-25T16:46:58.858Z",
+ "updatedAt": "2026-12-25T16:50:20.174Z",
  "marksURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/marks.json"
 }
