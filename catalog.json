@@ -53,6 +53,10 @@
       "featured": true,
       "provenance": {
         "officialSource": "https://github.com/xiaoyuzhou21/stardock-games"
+      },
+      "flagship": {
+        "category": "tool",
+        "rank": 6
       }
     },
     {
@@ -79,6 +83,10 @@
       "featured": true,
       "provenance": {
         "officialSource": "https://github.com/xiaoyuzhou21/stardock-games"
+      },
+      "flagship": {
+        "category": "party",
+        "rank": 2
       }
     },
     {
@@ -130,6 +138,10 @@
       "featured": true,
       "provenance": {
         "officialSource": "https://github.com/xiaoyuzhou21/stardock-games"
+      },
+      "flagship": {
+        "category": "party",
+        "rank": 1
       }
     },
     {
@@ -156,6 +168,10 @@
       "featured": true,
       "provenance": {
         "officialSource": "https://github.com/xiaoyuzhou21/stardock-games"
+      },
+      "flagship": {
+        "category": "native",
+        "rank": 9
       }
     },
     {
@@ -269,7 +285,11 @@
         "protocol": "stardock-lan/1"
       },
       "license": "PolyForm-Noncommercial-1.0.0",
-      "featured": true
+      "featured": true,
+      "flagship": {
+        "category": "party",
+        "rank": 3
+      }
     },
     {
       "id": "com.xiaoyuzhou21.lan-reaction",
@@ -292,7 +312,11 @@
         "protocol": "stardock-lan/1"
       },
       "license": "PolyForm-Noncommercial-1.0.0",
-      "featured": true
+      "featured": true,
+      "flagship": {
+        "category": "party",
+        "rank": 5
+      }
     },
     {
       "id": "com.xiaoyuzhou21.lan-vote",
@@ -315,7 +339,11 @@
         "protocol": "stardock-lan/1"
       },
       "license": "PolyForm-Noncommercial-1.0.0",
-      "featured": true
+      "featured": true,
+      "flagship": {
+        "category": "party",
+        "rank": 4
+      }
     },
     {
       "id": "com.xiaoyuzhou21.light-ledger",
@@ -338,7 +366,11 @@
         "protocol": "stardock-lan/1"
       },
       "license": "PolyForm-Noncommercial-1.0.0",
-      "featured": true
+      "featured": true,
+      "flagship": {
+        "category": "tool",
+        "rank": 7
+      }
     },
     {
       "id": "com.xiaoyuzhou21.memory-starfield",
@@ -516,7 +548,11 @@
         "protocol": "stardock-lan/1"
       },
       "license": "PolyForm-Noncommercial-1.0.0",
-      "featured": true
+      "featured": true,
+      "flagship": {
+        "category": "tool",
+        "rank": 8
+      }
     },
     {
       "id": "com.xiaoyuzhou21.star-hop",
@@ -650,7 +686,11 @@
         "protocol": "stardock-lan/1"
       },
       "license": "PolyForm-Noncommercial-1.0.0",
-      "featured": true
+      "featured": true,
+      "flagship": {
+        "category": "native",
+        "rank": 10
+      }
     }
   ],
   "official": true,
