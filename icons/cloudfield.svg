@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#87be77"/>
+<polygon points="256,86 300,208 428,212 326,290 362,414 256,340 150,414 186,290 84,212 212,208" fill="#F5D76E"/>
+<polygon points="256,86 300,208 256,340 212,208" fill="#ffffff" opacity="0.28"/>
+<polygon points="256,340 362,414 326,290" fill="#000000" opacity="0.14"/>
+<text x="256" y="486" font-size="44" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif">云</text>
+</svg>
