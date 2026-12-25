@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#122a52"/><stop offset="0.55" stop-color="#1b3a6b"/><stop offset="1" stop-color="#0f766e"/>
+</linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<circle cx="96" cy="86" r="5" fill="#ffe9a8" opacity="0.9"/><circle cx="428" cy="70" r="4" fill="#7fe3c3" opacity="0.9"/>
+<circle cx="70" cy="300" r="4" fill="#7fe3c3" opacity="0.7"/><circle cx="452" cy="210" r="5" fill="#ffe9a8" opacity="0.7"/>
+<g transform="translate(-34,-18) scale(0.92)"><polygon points="256,72 292,172 399,176 315,241 344,348 256,292 168,348 197,241 113,176 220,172" fill="#ffe9a8"/>
+<polygon points="256,72 292,172 256,210 220,172" fill="#fff3c4"/>
+<polygon points="256,210 315,241 344,348 256,292" fill="#f5d67b"/>
+<polygon points="256,210 197,241 168,348 256,292" fill="#7fe3c3" opacity="0.85"/>
+<polyline points="256,72 256,210 399,176" fill="none" stroke="#b98a1e" stroke-width="4" opacity="0.55"/>
+<polyline points="256,210 113,176" fill="none" stroke="#b98a1e" stroke-width="4" opacity="0.55"/></g>
+<g transform="translate(392,392)">
+<circle r="88" fill="#12305c" stroke="#ffe9a8" stroke-width="8"/>
+<path d="M0,0 L0,-80 A80,80 0 0 1 69,-40 Z" fill="#ffe9a8"/>
+<path d="M0,0 L69,-40 A80,80 0 0 1 69,40 Z" fill="#7fe3c3"/>
+<path d="M0,0 L69,40 A80,80 0 0 1 0,80 Z" fill="#f9a8d4"/>
+<path d="M0,0 L0,80 A80,80 0 0 1 -69,40 Z" fill="#fbbf24"/>
+<path d="M0,0 L-69,40 A80,80 0 0 1 -69,-40 Z" fill="#34d399"/>
+<path d="M0,0 L-69,-40 A80,80 0 0 1 0,-80 Z" fill="#818cf8"/>
+<circle r="20" fill="#12305c" stroke="#ffe9a8" stroke-width="5"/>
+<polygon points="-16,-96 16,-96 0,-66" fill="#b91c1c"/></g>
+</svg>

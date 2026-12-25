@@ -157,6 +157,500 @@
       "provenance": {
         "officialSource": "https://github.com/xiaoyuzhou21/stardock-games"
       }
+    },
+    {
+      "id": "com.xiaoyuzhou21.breath-planet",
+      "slug": "breath-planet",
+      "name": "呼吸星球",
+      "author": "星坞 StarDock 示例库",
+      "version": "1.0.0",
+      "description": "跟着星球涨落练习六种呼吸法，配本地合成白噪音。",
+      "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/breath-planet.svg",
+      "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/breath-planet.stardock",
+      "size": 7236,
+      "sha256": "31d99486346d5057a024a811a57453b03caacfa9dd322474a85d3866fccdfbac",
+      "permissions": [
+        "storage"
+      ],
+      "lan": {
+        "supported": false,
+        "required": false,
+        "protocol": "stardock-lan/1"
+      },
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "featured": true
+    },
+    {
+      "id": "com.xiaoyuzhou21.gravity-stars",
+      "slug": "gravity-stars",
+      "name": "引力星尘",
+      "author": "星坞 StarDock 示例库",
+      "version": "1.0.0",
+      "description": "指尖引力粒子沙盒：吸引/排斥星尘，预设场景与轨迹调节。",
+      "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/gravity-stars.svg",
+      "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/gravity-stars.stardock",
+      "size": 5126,
+      "sha256": "7a3d376971e393f569bd9115dedcea3ea8771ef1d280f970d27b541016c9b38b",
+      "permissions": [
+        "storage"
+      ],
+      "lan": {
+        "supported": false,
+        "required": false,
+        "protocol": "stardock-lan/1"
+      },
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "featured": true
+    },
+    {
+      "id": "com.xiaoyuzhou21.kaleido-star",
+      "slug": "kaleido-star",
+      "name": "星之万花筒",
+      "author": "星坞 StarDock 示例库",
+      "version": "1.0.0",
+      "description": "触摸绘制的对称万花筒，调对称数与配色，一键随机生成并保存 PNG。",
+      "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/kaleido-star.svg",
+      "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/kaleido-star.stardock",
+      "size": 5312,
+      "sha256": "8ac2095092f671f6725453ec7b7077a966472b38cf62866f831a9d94399eeaa7",
+      "permissions": [
+        "storage",
+        "downloads"
+      ],
+      "lan": {
+        "supported": false,
+        "required": false,
+        "protocol": "stardock-lan/1"
+      },
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "featured": true
+    },
+    {
+      "id": "com.xiaoyuzhou21.lan-dice",
+      "slug": "lan-dice",
+      "name": "星骰对决",
+      "author": "星坞 StarDock 示例库",
+      "version": "1.0.0",
+      "description": "每人两颗骰子比大小的回合对决，房主掷骰广播、回合计分与排行榜；无联机可单机对战电脑。局域网联机已加密（LAN v2）：扫码加入为已验证加密，手动码为加密未验证，旧端明文会标注。",
+      "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/lan-dice.svg",
+      "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/lan-dice.stardock",
+      "size": 10365,
+      "sha256": "843f541a894021648b5c51ba8ec663495415f59f33dbdcfb420d31012907e5a1",
+      "permissions": [
+        "lan",
+        "storage"
+      ],
+      "lan": {
+        "supported": true,
+        "required": false,
+        "protocol": "stardock-lan/1"
+      },
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "featured": true
+    },
+    {
+      "id": "com.xiaoyuzhou21.lan-party-wheel",
+      "slug": "lan-party-wheel",
+      "name": "星坞大转盘",
+      "author": "星坞 StarDock 示例库",
+      "version": "1.0.0",
+      "description": "自定义选项的聚会转盘，房主转动全员同步动画与结果，带历史记录；无联机可单机转。局域网联机已加密（LAN v2）：扫码加入为已验证加密，手动码为加密未验证，旧端明文会标注。",
+      "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/lan-party-wheel.svg",
+      "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/lan-party-wheel.stardock",
+      "size": 10928,
+      "sha256": "4b92f3f341032071ba5c9f0ee7af3ce2e8f1f14e2ef1f210a7301065e8a7d94b",
+      "permissions": [
+        "lan",
+        "storage"
+      ],
+      "lan": {
+        "supported": true,
+        "required": false,
+        "protocol": "stardock-lan/1"
+      },
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "featured": true
+    },
+    {
+      "id": "com.xiaoyuzhou21.lan-reaction",
+      "slug": "lan-reaction",
+      "name": "星速反应",
+      "author": "星坞 StarDock 示例库",
+      "version": "1.0.0",
+      "description": "房主发令随机延时变色、全员拼手速的毫秒反应对决，成绩同步排名；无联机可单机练反应。局域网联机已加密（LAN v2）：扫码加入为已验证加密，手动码为加密未验证，旧端明文会标注。",
+      "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/lan-reaction.svg",
+      "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/lan-reaction.stardock",
+      "size": 10071,
+      "sha256": "f4e234699019b3ef96ed95231076d543631d54dc9061f1303e600bb2aed70b0e",
+      "permissions": [
+        "lan",
+        "storage"
+      ],
+      "lan": {
+        "supported": true,
+        "required": false,
+        "protocol": "stardock-lan/1"
+      },
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "featured": true
+    },
+    {
+      "id": "com.xiaoyuzhou21.lan-vote",
+      "slug": "lan-vote",
+      "name": "星坞投票箱",
+      "author": "星坞 StarDock 示例库",
+      "version": "1.0.0",
+      "description": "房主建题、全员投票、实时票数条形图、公布结果的聚会投票箱；无联机有机器人单机演示。局域网联机已加密（LAN v2）：扫码加入为已验证加密，手动码为加密未验证，旧端明文会标注。",
+      "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/lan-vote.svg",
+      "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/lan-vote.stardock",
+      "size": 10795,
+      "sha256": "6bb31f47a56816306f00748fff93e3a330a4df5faf02ad32baee6a3da9fc19ed",
+      "permissions": [
+        "lan",
+        "storage"
+      ],
+      "lan": {
+        "supported": true,
+        "required": false,
+        "protocol": "stardock-lan/1"
+      },
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "featured": true
+    },
+    {
+      "id": "com.xiaoyuzhou21.light-ledger",
+      "slug": "light-ledger",
+      "name": "轻记账",
+      "author": "星坞 StarDock 示例库",
+      "version": "1.0.0",
+      "description": "随手记收支，月度分类条形与每日柱状图，账单一键复制。",
+      "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/light-ledger.svg",
+      "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/light-ledger.stardock",
+      "size": 7423,
+      "sha256": "755a81e112dac46b34031ecb7b82115af881137afb2e4cc6d8ca6cfa9e883f19",
+      "permissions": [
+        "storage",
+        "clipboard"
+      ],
+      "lan": {
+        "supported": false,
+        "required": false,
+        "protocol": "stardock-lan/1"
+      },
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "featured": true
+    },
+    {
+      "id": "com.xiaoyuzhou21.memory-starfield",
+      "slug": "memory-starfield",
+      "name": "星图记忆",
+      "author": "星坞 StarDock 示例库",
+      "version": "1.0.0",
+      "description": "翻开星图卡牌找到相同的图案配对，用最少的步数点亮整片星空。",
+      "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/memory-starfield.svg",
+      "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/memory-starfield.stardock",
+      "size": 9688,
+      "sha256": "2dbd774b57b8b833b1c50752c2b3b95023f7f6b41e20ce0fb4e971cc42c4b814",
+      "permissions": [
+        "storage"
+      ],
+      "lan": {
+        "supported": false,
+        "required": false,
+        "protocol": "stardock-lan/1"
+      },
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "featured": true
+    },
+    {
+      "id": "com.xiaoyuzhou21.pixel-origami",
+      "slug": "pixel-origami",
+      "name": "像素折纸",
+      "author": "星坞 StarDock 示例库",
+      "version": "1.0.0",
+      "description": "16×16/24×24 像素画板，画好导出 PNG 存作品集。",
+      "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/pixel-origami.svg",
+      "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/pixel-origami.stardock",
+      "size": 5816,
+      "sha256": "ffc6d51b44cd33ead7d8fb0298f4db22ae9f0120952235e9327bc9730d71604b",
+      "permissions": [
+        "storage",
+        "downloads"
+      ],
+      "lan": {
+        "supported": false,
+        "required": false,
+        "protocol": "stardock-lan/1"
+      },
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "featured": true
+    },
+    {
+      "id": "com.xiaoyuzhou21.star-blocks",
+      "slug": "star-blocks",
+      "name": "星块下落",
+      "author": "星坞 StarDock 示例库",
+      "version": "1.0.0",
+      "description": "七种星块下落消行，触摸与键盘双操作，挑战最高分。",
+      "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/star-blocks.svg",
+      "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/star-blocks.stardock",
+      "size": 6246,
+      "sha256": "afe7b33249b8ece29220f9b1008946a8572d7b767357deaee9cf089e5ed8cd1c",
+      "permissions": [
+        "storage"
+      ],
+      "lan": {
+        "supported": false,
+        "required": false,
+        "protocol": "stardock-lan/1"
+      },
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "featured": true
+    },
+    {
+      "id": "com.xiaoyuzhou21.star-breakout",
+      "slug": "star-breakout",
+      "name": "星砖大作战",
+      "author": "星坞 StarDock 示例库",
+      "version": "1.0.0",
+      "description": "滑动挡板击碎星砖，多关卡、三条命，带合成音效。",
+      "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/star-breakout.svg",
+      "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/star-breakout.stardock",
+      "size": 6769,
+      "sha256": "91aa1c5b0b5e73fed8a1c97f59081a25dec56fc48f25e1372c72b9a30dfa7b5c",
+      "permissions": [
+        "storage"
+      ],
+      "lan": {
+        "supported": false,
+        "required": false,
+        "protocol": "stardock-lan/1"
+      },
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "featured": true
+    },
+    {
+      "id": "com.xiaoyuzhou21.star-convert",
+      "slug": "star-convert",
+      "name": "星换算",
+      "author": "星坞 StarDock 示例库",
+      "version": "1.0.0",
+      "description": "长度重量温度面积数据汇率，一改实时双向换算。",
+      "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/star-convert.svg",
+      "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/star-convert.stardock",
+      "size": 5716,
+      "sha256": "bd8ddd293bb0958f912fc14cca823003b3ea0681b8b6d6a62e7bd9d9f781b589",
+      "permissions": [
+        "storage"
+      ],
+      "lan": {
+        "supported": false,
+        "required": false,
+        "protocol": "stardock-lan/1"
+      },
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "featured": true
+    },
+    {
+      "id": "com.xiaoyuzhou21.star-days",
+      "slug": "star-days",
+      "name": "星历倒数",
+      "author": "星坞 StarDock 示例库",
+      "version": "1.0.0",
+      "description": "把重要的日子钉上星历，看它一天天走近。",
+      "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/star-days.svg",
+      "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/star-days.stardock",
+      "size": 5130,
+      "sha256": "c44cb1a14bef730ca1129bec0dde482e430222b4c2347766d44a669c3fb9be37",
+      "permissions": [
+        "storage",
+        "clipboard"
+      ],
+      "lan": {
+        "supported": false,
+        "required": false,
+        "protocol": "stardock-lan/1"
+      },
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "featured": true
+    },
+    {
+      "id": "com.xiaoyuzhou21.star-fireworks",
+      "slug": "star-fireworks",
+      "name": "星火",
+      "author": "星坞 StarDock 示例库",
+      "version": "1.0.0",
+      "description": "点按夜空放烟花，自动秀与六种形态齐射，带可选音效。",
+      "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/star-fireworks.svg",
+      "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/star-fireworks.stardock",
+      "size": 5708,
+      "sha256": "fd67dc076e33fa0e43695d1d847c8e33a790fcd17d0e900bbb6618b4ef9f53db",
+      "permissions": [
+        "storage"
+      ],
+      "lan": {
+        "supported": false,
+        "required": false,
+        "protocol": "stardock-lan/1"
+      },
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "featured": true
+    },
+    {
+      "id": "com.xiaoyuzhou21.star-habit",
+      "slug": "star-habit",
+      "name": "星轨习惯",
+      "author": "星坞 StarDock 示例库",
+      "version": "1.0.0",
+      "description": "每日打卡点亮星星，连续天数与近一周星轨一目了然。",
+      "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/star-habit.svg",
+      "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/star-habit.stardock",
+      "size": 5813,
+      "sha256": "37c323575ab43ce7ba8d6f7e3d03ee64c3c42a89a987c544ed3197eb34a1b693",
+      "permissions": [
+        "storage"
+      ],
+      "lan": {
+        "supported": false,
+        "required": false,
+        "protocol": "stardock-lan/1"
+      },
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "featured": true
+    },
+    {
+      "id": "com.xiaoyuzhou21.star-hop",
+      "slug": "star-hop",
+      "name": "星尘跳台",
+      "author": "星坞 StarDock 示例库",
+      "version": "1.0.0",
+      "description": "踩着云台一路向上的跳台游戏，越跳越高，挑战你的最高纪录。",
+      "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/star-hop.svg",
+      "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/star-hop.stardock",
+      "size": 9806,
+      "sha256": "92ced50edd1fc1283efc38537f96e37d314b78bd279962d6df04c87eafa59364",
+      "permissions": [
+        "storage"
+      ],
+      "lan": {
+        "supported": false,
+        "required": false,
+        "protocol": "stardock-lan/1"
+      },
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "featured": true
+    },
+    {
+      "id": "com.xiaoyuzhou21.star-key",
+      "slug": "star-key",
+      "name": "星钥",
+      "author": "星坞 StarDock 示例库",
+      "version": "1.0.0",
+      "description": "本机加密随机生成强密码与口令短语，不上传不保存。",
+      "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/star-key.svg",
+      "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/star-key.stardock",
+      "size": 6087,
+      "sha256": "caf998aa6298f0ffcc51f676dbaf1cd94d10790ab4b22f5aca5dd42628fb2999",
+      "permissions": [
+        "storage",
+        "clipboard"
+      ],
+      "lan": {
+        "supported": false,
+        "required": false,
+        "protocol": "stardock-lan/1"
+      },
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "featured": true
+    },
+    {
+      "id": "com.xiaoyuzhou21.star-mines",
+      "slug": "star-mines",
+      "name": "星雷",
+      "author": "星坞 StarDock 示例库",
+      "version": "1.0.0",
+      "description": "在星域中避开所有星雷的扫雷游戏，首击必定安全。",
+      "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/star-mines.svg",
+      "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/star-mines.stardock",
+      "size": 9351,
+      "sha256": "d077c80386deb7cdfea634293aa7c9cc6175ed1306ee2f816ceebe0b66f2270a",
+      "permissions": [
+        "storage"
+      ],
+      "lan": {
+        "supported": false,
+        "required": false,
+        "protocol": "stardock-lan/1"
+      },
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "featured": true
+    },
+    {
+      "id": "com.xiaoyuzhou21.star-piano",
+      "slug": "star-piano",
+      "name": "星琴",
+      "author": "星坞 StarDock 示例库",
+      "version": "1.0.0",
+      "description": "一个半八度可弹钢琴，录制回放加示范旋律。",
+      "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/star-piano.svg",
+      "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/star-piano.stardock",
+      "size": 5648,
+      "sha256": "4c0c2b2402492d9f8b46691889674654f523c5046d145f04c1c09a1a41d34010",
+      "permissions": [
+        "storage"
+      ],
+      "lan": {
+        "supported": false,
+        "required": false,
+        "protocol": "stardock-lan/1"
+      },
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "featured": true
+    },
+    {
+      "id": "com.xiaoyuzhou21.star-snake",
+      "slug": "star-snake",
+      "name": "星轨贪吃蛇",
+      "author": "星坞 StarDock 示例库",
+      "version": "1.0.0",
+      "description": "沿着星轨游动吃掉星尘长大，按住加速冲刺抢限时金色大星。",
+      "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/star-snake.svg",
+      "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/star-snake.stardock",
+      "size": 10209,
+      "sha256": "a9b1345614e1df3c3fdf18972a25187f88132f9a638f9ccbbf8ea1ea4ae58e4a",
+      "permissions": [
+        "storage"
+      ],
+      "lan": {
+        "supported": false,
+        "required": false,
+        "protocol": "stardock-lan/1"
+      },
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "featured": true
+    },
+    {
+      "id": "com.xiaoyuzhou21.star-wallpaper",
+      "slug": "star-wallpaper",
+      "name": "星壁纸工坊",
+      "author": "星坞 StarDock 示例库",
+      "version": "1.0.0",
+      "description": "渐变星空壁纸生成器，手机比例预览，导出 1170×2532 高清 PNG。",
+      "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/star-wallpaper.svg",
+      "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/star-wallpaper.stardock",
+      "size": 5861,
+      "sha256": "ebfe46bf6984efd86b504f183d1bb5a767ed937854cac96b1fb816b0e954b14a",
+      "permissions": [
+        "storage",
+        "downloads"
+      ],
+      "lan": {
+        "supported": false,
+        "required": false,
+        "protocol": "stardock-lan/1"
+      },
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "featured": true
     }
   ],
   "official": true,

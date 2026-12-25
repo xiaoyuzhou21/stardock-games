@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16386b"/><stop offset="1" stop-color="#0b1e3a"/></linearGradient>
+<linearGradient id="star" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#ffe9a8"/></linearGradient>
+<linearGradient id="pad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#7fe3c3"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<g stroke="rgba(255,255,255,.5)" stroke-width="4">
+<rect x="76" y="72" width="106" height="44" rx="12" fill="#ff8fa3"/><rect x="196" y="72" width="120" height="44" rx="12" fill="#ffe9a8"/><rect x="330" y="72" width="106" height="44" rx="12" fill="#7fe3c3"/>
+<rect x="76" y="130" width="106" height="44" rx="12" fill="#6fb7ff"/><rect x="330" y="130" width="106" height="44" rx="12" fill="#c99bff"/>
+</g>
+<g transform="translate(0,44)">
+<polygon points="256,150 284,226 366,230 302,282 324,362 256,316 188,362 210,282 146,230 228,226" fill="url(#star)"/>
+<path d="M256 150 L256 268 L366 230 M256 268 L324 362 M256 268 L188 362 M256 268 L146 230" stroke="#e8b84b" stroke-width="5" fill="none" opacity=".65"/>
+<path d="M206 332 Q256 366 306 332 L292 376 Q256 396 220 376 Z" fill="#7fe3c3"/>
+</g>
+<circle cx="356" cy="392" r="24" fill="#fff3c4"/><circle cx="348" cy="384" r="7" fill="#fff"/>
+<path d="M322 368 L282 330" stroke="#7fe3c3" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>
+<rect x="146" y="440" width="220" height="30" rx="15" fill="url(#pad)"/>
+</svg>

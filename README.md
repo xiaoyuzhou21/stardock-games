@@ -6,7 +6,7 @@
 
 星坞 App 下载与安装：https://xiaoyuzhou21.github.io/htmlshell-ios/ ｜ 主仓库：https://github.com/xiaoyuzhou21/htmlshell-ios
 
-## 首批精选
+## 精选内容（28 件）
 
 | 名称 | 作者 | 联机 | 下载 |
 |---|---|---|---|
@@ -16,6 +16,28 @@
 | 折纸星空 | 星坞 StarDock 示例库 | — | [packages/origami-starfield.stardock](packages/origami-starfield.stardock) |
 | 星坞你画我猜 | xiaoyuzhou21 | ✅ 同 Wi-Fi | [packages/draw-guess.stardock](packages/draw-guess.stardock) |
 | 星坞同步节拍 | xiaoyuzhou21 | ✅ 同 Wi-Fi | [packages/sync-metronome.stardock](packages/sync-metronome.stardock) |
+| 呼吸星球 | 星坞 StarDock 示例库 | — | [packages/breath-planet.stardock](packages/breath-planet.stardock) |
+| 引力星尘 | 星坞 StarDock 示例库 | — | [packages/gravity-stars.stardock](packages/gravity-stars.stardock) |
+| 星之万花筒 | 星坞 StarDock 示例库 | — | [packages/kaleido-star.stardock](packages/kaleido-star.stardock) |
+| 星骰对决 | 星坞 StarDock 示例库 | ✅ 同 Wi-Fi | [packages/lan-dice.stardock](packages/lan-dice.stardock) |
+| 星坞大转盘 | 星坞 StarDock 示例库 | ✅ 同 Wi-Fi | [packages/lan-party-wheel.stardock](packages/lan-party-wheel.stardock) |
+| 星速反应 | 星坞 StarDock 示例库 | ✅ 同 Wi-Fi | [packages/lan-reaction.stardock](packages/lan-reaction.stardock) |
+| 星坞投票箱 | 星坞 StarDock 示例库 | ✅ 同 Wi-Fi | [packages/lan-vote.stardock](packages/lan-vote.stardock) |
+| 轻记账 | 星坞 StarDock 示例库 | — | [packages/light-ledger.stardock](packages/light-ledger.stardock) |
+| 星图记忆 | 星坞 StarDock 示例库 | — | [packages/memory-starfield.stardock](packages/memory-starfield.stardock) |
+| 像素折纸 | 星坞 StarDock 示例库 | — | [packages/pixel-origami.stardock](packages/pixel-origami.stardock) |
+| 星块下落 | 星坞 StarDock 示例库 | — | [packages/star-blocks.stardock](packages/star-blocks.stardock) |
+| 星砖大作战 | 星坞 StarDock 示例库 | — | [packages/star-breakout.stardock](packages/star-breakout.stardock) |
+| 星换算 | 星坞 StarDock 示例库 | — | [packages/star-convert.stardock](packages/star-convert.stardock) |
+| 星历倒数 | 星坞 StarDock 示例库 | — | [packages/star-days.stardock](packages/star-days.stardock) |
+| 星火 | 星坞 StarDock 示例库 | — | [packages/star-fireworks.stardock](packages/star-fireworks.stardock) |
+| 星轨习惯 | 星坞 StarDock 示例库 | — | [packages/star-habit.stardock](packages/star-habit.stardock) |
+| 星尘跳台 | 星坞 StarDock 示例库 | — | [packages/star-hop.stardock](packages/star-hop.stardock) |
+| 星钥 | 星坞 StarDock 示例库 | — | [packages/star-key.stardock](packages/star-key.stardock) |
+| 星雷 | 星坞 StarDock 示例库 | — | [packages/star-mines.stardock](packages/star-mines.stardock) |
+| 星琴 | 星坞 StarDock 示例库 | — | [packages/star-piano.stardock](packages/star-piano.stardock) |
+| 星轨贪吃蛇 | 星坞 StarDock 示例库 | — | [packages/star-snake.stardock](packages/star-snake.stardock) |
+| 星壁纸工坊 | 星坞 StarDock 示例库 | — | [packages/star-wallpaper.stardock](packages/star-wallpaper.stardock) |
 
 机器可读目录：[catalog.json](catalog.json)（名称/作者/版本/图标/下载/权限/联机标记/哈希）。
 
