@@ -25,7 +25,10 @@
         "protocol": "stardock-lan/1"
       },
       "license": "PolyForm-Noncommercial-1.0.0",
-      "featured": true
+      "featured": true,
+      "provenance": {
+        "officialSource": "https://github.com/xiaoyuzhou21/stardock-games"
+      }
     },
     {
       "id": "com.xiaoyuzhou21.focus-cabin",
@@ -47,7 +50,10 @@
         "protocol": "stardock-lan/1"
       },
       "license": "PolyForm-Noncommercial-1.0.0",
-      "featured": true
+      "featured": true,
+      "provenance": {
+        "officialSource": "https://github.com/xiaoyuzhou21/stardock-games"
+      }
     },
     {
       "id": "com.xiaoyuzhou21.lan-quiz",
@@ -70,7 +76,10 @@
         "protocol": "stardock-lan/1"
       },
       "license": "PolyForm-Noncommercial-1.0.0",
-      "featured": true
+      "featured": true,
+      "provenance": {
+        "officialSource": "https://github.com/xiaoyuzhou21/stardock-games"
+      }
     },
     {
       "id": "com.xiaoyuzhou21.origami-starfield",
@@ -92,7 +101,10 @@
         "protocol": "stardock-lan/1"
       },
       "license": "PolyForm-Noncommercial-1.0.0",
-      "featured": true
+      "featured": true,
+      "provenance": {
+        "officialSource": "https://github.com/xiaoyuzhou21/stardock-games"
+      }
     },
     {
       "id": "com.xiaoyuzhou21.draw-guess",
@@ -115,7 +127,10 @@
         "protocol": "stardock-lan/1"
       },
       "license": "PolyForm-Noncommercial-1.0.0",
-      "featured": true
+      "featured": true,
+      "provenance": {
+        "officialSource": "https://github.com/xiaoyuzhou21/stardock-games"
+      }
     },
     {
       "id": "com.xiaoyuzhou21.sync-metronome",
@@ -138,7 +153,13 @@
         "protocol": "stardock-lan/1"
       },
       "license": "PolyForm-Noncommercial-1.0.0",
-      "featured": true
+      "featured": true,
+      "provenance": {
+        "officialSource": "https://github.com/xiaoyuzhou21/stardock-games"
+      }
     }
-  ]
+  ],
+  "official": true,
+  "source": "https://github.com/xiaoyuzhou21/stardock-games",
+  "copyright": "© 2026 xiaoyuzhou21 / 星坞 StarDock · 官方源 https://github.com/xiaoyuzhou21/htmlshell-ios · 精选目录与加密密钥只走官方渠道"
 }
