@@ -17,18 +17,21 @@ a{color:#9df0d2}footer{margin-top:36px;color:#8fa5c9;font-size:13px;line-height:
 </style></head><body><div class="wrap">
 <h1>⭐ 星坞精选</h1>
 <p class="sub">StarDock 精选游戏与内容包 · .stardock 格式 · 下载后用星坞打开，或点一键导入<br>
+国内访问：GitHub 可能不稳定，目录与包已备 jsDelivr 镜像（卡片内「镜像下载」），内容一致、速度未经实测。<br>
 没有星坞？<a href="https://xiaoyuzhou21.github.io/htmlshell-ios/">先安装星坞 App</a> · <a href="https://github.com/xiaoyuzhou21/stardock-games/issues/new/choose">投稿上传你的游戏</a></p>
 <div class="grid" id="grid">加载中…</div>
 <footer>个人自用免费，商业使用需联系作者 xiaoyuzhou21 交涉取得书面授权。投稿作品版权归投稿者，侵权举报见仓库 Issue 模板。<br>
 Free for personal use; commercial use requires written authorization.</footer>
 </div><script>
-fetch('../catalog.json').then(r=>r.json()).then(c=>{
+const mirror=u=>u.replace('https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/','https://cdn.jsdelivr.net/gh/xiaoyuzhou21/stardock-games@main/');
+fetch('../catalog.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch('https://cdn.jsdelivr.net/gh/xiaoyuzhou21/stardock-games@main/catalog.json').then(r=>r.json())).then(c=>{
  document.getElementById('grid').innerHTML=c.apps.map(a=>`
  <div class="card"><img src="${a.icon}" alt="">
  <h3>${a.name}</h3><div class="meta">${a.author} · v${a.version} · ${(a.size/1024).toFixed(0)} KB</div>
  <p class="desc">${a.description}</p>
  ${a.lan&&a.lan.supported?'<span class="tag">局域网联机</span>':''}${a.permissions.map(p=>`<span class="tag">${p}</span>`).join('')}
  <br><a class="btn primary" href="stardock://import?url=${encodeURIComponent(a.downloadURL)}">一键导入星坞</a>
- <a class="btn ghost" href="${a.downloadURL}">下载 .stardock</a></div>`).join('');
+ <a class="btn ghost" href="${a.downloadURL}">下载 .stardock</a>
+ <a class="btn ghost" href="${mirror(a.downloadURL)}">镜像下载</a></div>`).join('');
 }).catch(e=>{document.getElementById('grid').textContent='目录加载失败：'+e});
 </script></body></html>
