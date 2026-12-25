@@ -19,6 +19,15 @@
 
 机器可读目录：[catalog.json](catalog.json)（名称/作者/版本/图标/下载/权限/联机标记/哈希）。
 
+## 国内镜像
+
+GitHub 在国内可能不稳定（时快时慢、偶尔打不开）。目录与精选包已备 jsDelivr CDN 镜像，内容与仓库一致，国内实际速度未经实测、不保证：
+
+- 目录镜像：`https://cdn.jsdelivr.net/gh/xiaoyuzhou21/stardock-games@main/catalog.json`
+- 包镜像：`https://cdn.jsdelivr.net/gh/xiaoyuzhou21/stardock-games@main/packages/<包名>.stardock`（展示页每张卡片有「镜像下载」按钮）
+- 星坞安装源镜像：`https://cdn.jsdelivr.net/gh/xiaoyuzhou21/htmlshell-ios@main/apps.json`
+- 完整说明与 Cloudflare Pages 备选方案：主仓库 [docs/china-access.md](https://github.com/xiaoyuzhou21/htmlshell-ios/blob/main/docs/china-access.md)
+
 ## 投稿上传
 
 官方默认 `.stardock` 格式（ZIP + `manifest.json`，规范见主仓库 docs）。只有 HTML 也欢迎投稿，建议用主仓库 `tools/pack-stardock` 打包后提交。
