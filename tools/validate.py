@@ -23,7 +23,9 @@ for app in catalog.get("apps", []):
         err(f"{slug}: 包文件缺失"); continue
     data = open(path, "rb").read()
     if len(data) > MAX_SIZE: err(f"{slug}: 超过 50MB 上限")
-    if app.get("size") != len(data): err(f"{slug}: size 与实际不符")
+    if not isinstance(app.get("size"), int) or isinstance(app.get("size"), bool) or app["size"] <= 0:
+        err(f"{slug}: size 必填且须为正整数（官方条目 sha256+size 必填，客户端拦截缺失）")
+    elif app.get("size") != len(data): err(f"{slug}: size 与实际不符")
     if app.get("sha256") != hashlib.sha256(data).hexdigest(): err(f"{slug}: sha256 不符")
     try:
         z = zipfile.ZipFile(path)
@@ -107,8 +109,9 @@ try:
                 err(f"marks.json {key} 条目缺 sourceURL(https)")
             if not item.get("date"):
                 err(f"marks.json {key} 条目缺 date（审核/撤销日期须公开）")
-            if key == "revoked" and not (item.get("reason") and item.get("evidenceURL")):
-                err("marks.json revoked 条目须附 reason 与 evidenceURL")
+            if key == "revoked" and not (item.get("reason") and
+                    str(item.get("evidenceURL", "")).startswith("https://")):
+                err("marks.json revoked 条目须附 reason 与 evidenceURL(https)（客户端只渲染 https 证据链接）")
             if key == "reviewed" and not (item.get("reviewer") and item.get("conclusion")
                                           and str(item.get("evidenceURL", "")).startswith("https://")):
                 err("marks.json reviewed 条目须附 reviewer/conclusion/evidenceURL(https)（结论公开）")
@@ -129,6 +132,30 @@ try:
             err("联邦模板 sha256 格式不正确（占位亦须为 64 位十六进制）")
 except FileNotFoundError:
     err("缺 federation-template/catalog.json")
+
+# --- 防回滚字段（可选新字段）：serial/expiresAt 出现即须格式正确 ---
+# 客户端口径：缺失=过渡兼容；畸形/过期/serial 回滚一律拦截。
+# 发布侧若带这两个字段，serial 须单调递增、expiresAt 须为未来 ISO 时间。
+from datetime import datetime, timezone
+def check_freshness(doc, label):
+    if "serial" in doc:
+        v = doc["serial"]
+        if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+            err(f"{label} serial 须为非负整数")
+    if "expiresAt" in doc:
+        try:
+            exp = datetime.fromisoformat(str(doc["expiresAt"]).replace("Z", "+00:00"))
+            if exp.tzinfo is None:
+                err(f"{label} expiresAt 须带时区（ISO 8601）")
+            elif exp <= datetime.now(timezone.utc):
+                err(f"{label} expiresAt 已过期，客户端会拦截")
+        except ValueError:
+            err(f"{label} expiresAt 须为 ISO 8601 时间")
+check_freshness(catalog, "catalog")
+try:
+    check_freshness(marks, "marks")
+except NameError:
+    pass
 
 # --- 目录签名（若存在）：Ed25519 纯 Python 验签 ---
 def _canonical(obj):
@@ -172,17 +199,27 @@ def _ed25519_verify(pubkey32, msg, sig64):
     h = int.from_bytes(hashlib.sha512(sig64[:32] + pubkey32 + msg).digest(), "little")
     return mul(B, S) == add(R, mul(A, h))
 
+def _sig_parts(sig, label):
+    # 畸形签名归 invalid：严格 base64、SPKI 固定 44 字节含 Ed25519 头、
+    # 签名固定 64 字节；不许靠截取末 32 字节把畸形公钥蒙混过关。
+    spki = base64.b64decode(sig["publicKey"], validate=True)
+    if len(spki) != 44 or spki[:12] != bytes.fromhex("302a300506032b6570032100"):
+        raise ValueError(f"{label} publicKey 不是 Ed25519 SPKI（44 字节）")
+    value = base64.b64decode(sig["value"], validate=True)
+    if len(value) != 64:
+        raise ValueError(f"{label} signature.value 须为 64 字节")
+    return spki[12:], value
+
 sig = catalog.get("signature")
 if sig is not None:
-    if sig.get("alg") != "Ed25519":
+    if not isinstance(sig, dict) or sig.get("alg") != "Ed25519":
         err("catalog signature.alg 须为 Ed25519")
     else:
         try:
-            spki = base64.b64decode(sig["publicKey"])
-            raw_pub = spki[-32:]  # Ed25519 SPKI DER 末 32 字节为原始公钥
+            raw_pub, sig_value = _sig_parts(sig, "catalog")
             body = {k: v for k, v in catalog.items() if k != "signature"}
             if not _ed25519_verify(raw_pub, _canonical(body).encode("utf-8"),
-                                   base64.b64decode(sig["value"])):
+                                   sig_value):
                 err("catalog Ed25519 签名验签失败")
         except Exception as e:
             err(f"catalog 签名解析失败: {e}")
@@ -192,15 +229,15 @@ def check_signature(doc, label, expect_pub=None):
     sig = doc.get("signature")
     if sig is None:
         return None
-    if sig.get("alg") != "Ed25519":
+    if not isinstance(sig, dict) or sig.get("alg") != "Ed25519":
         err(f"{label} signature.alg 须为 Ed25519"); return None
     if expect_pub and sig.get("publicKey") != expect_pub:
         err(f"{label} 签名公钥与登记公钥不一致")
     try:
-        raw_pub = base64.b64decode(sig["publicKey"])[-32:]
+        raw_pub, sig_value = _sig_parts(sig, label)
         body = {k: v for k, v in doc.items() if k != "signature"}
         if not _ed25519_verify(raw_pub, _canonical(body).encode("utf-8"),
-                               base64.b64decode(sig["value"])):
+                               sig_value):
             err(f"{label} Ed25519 签名验签失败")
     except Exception as e:
         err(f"{label} 签名解析失败: {e}")
@@ -239,6 +276,7 @@ try:
         err("示范源 official 必须为 false")
     if check_signature(demo, "示范源") is None:
         err("示范源必须带 Ed25519 签名（身份已验证实证）")
+    check_freshness(demo, "示范源")
     demo_url = ("https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/"
                 "main/examples/third-party-source/catalog.json")
     if not any(i.get("sourceURL") == demo_url for i in marks.get("reviewed", [])):

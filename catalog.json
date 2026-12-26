@@ -745,11 +745,7 @@
    "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/cloudfield.stardock",
    "size": 8337472,
    "sha256": "e7a975e9cf2405adfef652c566d32a594aa09974d1740d56e3113efe3df52a79",
-   "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/cloudfield.svg",
-   "flagship": {
-    "category": "party",
-    "rank": 99
-   }
+   "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/cloudfield.svg"
   }
  ],
  "official": true,
