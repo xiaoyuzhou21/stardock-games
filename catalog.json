@@ -721,33 +721,6 @@
    }
   },
   {
-   "id": "com.xiaoyuzhou21.cloudfield",
-   "slug": "cloudfield",
-   "license": "PolyForm-Noncommercial-1.0.0",
-   "provenance": {
-    "officialSource": "https://github.com/xiaoyuzhou21/stardock-games"
-   },
-   "name": "云朵田园 · Cloudfield",
-   "author": "xiaoyuzhou21",
-   "version": "1.0.0",
-   "description": "",
-   "permissions": [
-    "storage",
-    "network",
-    "downloads"
-   ],
-   "lan": {
-    "supported": false,
-    "required": false,
-    "protocol": "stardock-lan/1"
-   },
-   "featured": true,
-   "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/cloudfield.stardock",
-   "size": 8337472,
-   "sha256": "e7a975e9cf2405adfef652c566d32a594aa09974d1740d56e3113efe3df52a79",
-   "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/cloudfield.svg"
-  },
-  {
    "id": "com.xiaoyuzhou21.star-sudoku",
    "slug": "star-sudoku",
    "name": "折星数独",
