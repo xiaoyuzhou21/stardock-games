@@ -10,6 +10,8 @@
 
 多人派对 5（同 Wi-Fi LAN v2 加密联机、单机可降级）+ 高频工具 3（数据只存本机）+ 原生能力展示 2（同步精度与原生能力体检）。旗舰带原生增强：触觉反馈、屏幕常亮开关、系统分享。
 
+旗舰级精选（不占旗舰席位）：**折星数独**——每日一题与三档难度、唯一解保证、笔记/撤销/提示、最佳成绩本机保存，单文件零外链离线可玩。
+
 | # | 旗舰 | 类别 | 版本 | 下载 |
 |---|---|---|---|---|
 | 1 | 星坞你画我猜 | 多人派对 | v1.1.0 | [packages/draw-guess.stardock](packages/draw-guess.stardock) |
@@ -23,7 +25,7 @@
 | 9 | 星坞同步节拍 | 原生能力展示 | v1.1.0 | [packages/sync-metronome.stardock](packages/sync-metronome.stardock) |
 | 10 | 星坞能力台 | 原生能力展示 | v1.0.0 | [packages/star-capability.stardock](packages/star-capability.stardock) |
 
-## 精选内容（29 件）
+## 精选内容（31 件）
 
 | 名称 | 作者 | 联机 | 下载 |
 |---|---|---|---|
@@ -56,6 +58,8 @@
 | 星轨贪吃蛇 | 星坞 StarDock 示例库 | — | [packages/star-snake.stardock](packages/star-snake.stardock) |
 | 星壁纸工坊 | 星坞 StarDock 示例库 | — | [packages/star-wallpaper.stardock](packages/star-wallpaper.stardock) |
 | 星坞能力台 | xiaoyuzhou21 | — | [packages/star-capability.stardock](packages/star-capability.stardock) |
+| 云朵田园 · Cloudfield | xiaoyuzhou21 | — | [packages/cloudfield.stardock](packages/cloudfield.stardock) |
+| 折星数独（旗舰级） | xiaoyuzhou21 | — | [packages/star-sudoku.stardock](packages/star-sudoku.stardock) |
 
 机器可读目录：[catalog.json](catalog.json)（名称/作者/版本/图标/下载/权限/联机标记/哈希）。
 

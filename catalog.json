@@ -746,6 +746,31 @@
    "size": 8337472,
    "sha256": "e7a975e9cf2405adfef652c566d32a594aa09974d1740d56e3113efe3df52a79",
    "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/cloudfield.svg"
+  },
+  {
+   "id": "com.xiaoyuzhou21.star-sudoku",
+   "slug": "star-sudoku",
+   "name": "折星数独",
+   "author": "xiaoyuzhou21",
+   "version": "1.0.0",
+   "description": "旗舰级官方数独：每日一题与三档难度，题目保证唯一解；笔记、撤销、擦除、三次提示、错误计数、计时与最佳成绩，键盘可玩，进度只存本机，离线可用。中文默认可切英文，深浅色与减动效适配。",
+   "icon": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/icons/star-sudoku.svg",
+   "downloadURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/packages/star-sudoku.stardock",
+   "size": 7679,
+   "sha256": "0fa7a45033326ca6f77e4507242d49b2141dce21a05d877371c13eecd18975a8",
+   "permissions": [
+    "storage"
+   ],
+   "lan": {
+    "supported": false,
+    "required": false,
+    "protocol": "stardock-lan/1"
+   },
+   "license": "PolyForm-Noncommercial-1.0.0",
+   "featured": true,
+   "provenance": {
+    "officialSource": "https://github.com/xiaoyuzhou21/stardock-games"
+   }
   }
  ],
  "official": true,
@@ -756,6 +781,6 @@
   "homepage": "https://github.com/xiaoyuzhou21/htmlshell-ios",
   "contact": "https://github.com/xiaoyuzhou21/stardock-games/issues"
  },
- "updatedAt": "2026-12-25T16:50:20.174Z",
+ "updatedAt": "2026-12-26T07:51:19Z",
  "marksURL": "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/marks.json"
 }

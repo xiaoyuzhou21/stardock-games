@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>折星数独 · 星坞 StarDock</title>
+<meta name="description" content="星坞官方旗舰级数独：每日一题、三档难度、唯一解、笔记与提示，离线可玩，进度只存本机。">
+<style>
+:root{--ink:#eaf2ff;--muted:#a9bedd;--cream:#ffe9a8;--mint:#7fe3c3;--bad:#ff9d9d;
+--glass:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+--line:rgba(255,255,255,.28);--cell:rgba(255,255,255,.07);--sel:rgba(127,227,195,.32);
+--peer:rgba(255,255,255,.13);--same:rgba(255,233,168,.30);--given:#fff;--user:var(--mint)}
+@media (prefers-color-scheme:light){:root{--ink:#12263f;--muted:#4c637f;--bad:#c0392b;
+--glass:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.38));
+--line:rgba(18,38,63,.22);--cell:rgba(255,255,255,.55);--sel:rgba(20,160,120,.28);
+--peer:rgba(18,38,63,.08);--same:rgba(230,170,40,.32);--given:#12263f;--user:#0b7a5c}}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);
+background:radial-gradient(900px 600px at 15% -10%,#1d4e7e 0,transparent 60%),radial-gradient(800px 600px at 110% 10%,#0f5c4d 0,transparent 55%),linear-gradient(160deg,#071a30,#0b2a4a 55%,#081c33);
+min-height:100vh;padding:calc(18px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+@media (prefers-color-scheme:light){body{background:radial-gradient(900px 600px at 15% -10%,#bfe3ff 0,transparent 60%),radial-gradient(800px 600px at 110% 10%,#c9f2df 0,transparent 55%),linear-gradient(160deg,#eef6ff,#dcefff 55%,#e8f7ef)}}
+.wrap{max-width:520px;margin:0 auto}
+.card{border-radius:24px;background:var(--glass);border:1px solid var(--line);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 16px 40px rgba(0,0,0,.28);
+backdrop-filter:blur(18px) saturate(185%);-webkit-backdrop-filter:blur(18px) saturate(185%);padding:18px}
+h1{font-size:26px;margin:0}.sub{color:var(--muted);line-height:1.6;margin:6px 0 0;font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+.chip{background:var(--cell);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--cream),var(--mint));color:#0b2a4a;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.row .chip{flex:1}
+.stats{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:4px 2px 10px}
+.stats b{color:var(--ink);font-variant-numeric:tabular-nums}
+#board{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--line)}
+.cell{aspect-ratio:1;border:0;background:var(--cell);font-size:clamp(17px,5.4vw,24px);font-weight:600;color:var(--user);
+display:flex;align-items:center;justify-content:center;padding:0;position:relative;-webkit-tap-highlight-color:transparent}
+.cell.given{color:var(--given);font-weight:800}.cell.peer{background:var(--peer)}
+.cell.same{background:var(--same)}.cell.sel{background:var(--sel);box-shadow:inset 0 0 0 2px var(--mint)}
+.cell.bad{color:var(--bad)}.cell.r3{margin-bottom:2px}.cell.c3{margin-right:2px}
+.cell .notes{display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:100%;font-size:clamp(8px,2.4vw,11px);color:var(--muted);font-weight:500}
+.cell .notes span{display:flex;align-items:center;justify-content:center}
+#pad{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin:14px 0 8px}
+#pad button{aspect-ratio:.82;border-radius:14px;border:1px solid var(--line);background:var(--cell);font-size:20px;font-weight:700}
+#pad button.done{opacity:.28}#pad button:active{transform:scale(.96)}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tools button{border-radius:14px;border:1px solid var(--line);background:var(--cell);padding:11px 4px;font-size:14px}
+.tools button[aria-pressed="true"]{background:linear-gradient(135deg,var(--cream),var(--mint));color:#0b2a4a;font-weight:700}
+#msg{min-height:22px;text-align:center;color:var(--mint);font-size:14px;margin:12px 0 0}
+.primary{display:block;width:100%;margin-top:12px;padding:14px;border:0;border-radius:16px;font-weight:700;font-size:16px;color:#0b2a4a;
+background:linear-gradient(135deg,var(--cream),var(--mint));box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 22px rgba(0,0,0,.25)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#pad button:active{transform:none}}
+</style>
+</head>
+<body><div class="wrap"><div class="card">
+<div class="top"><div><h1 id="title">⭐ 折星数独</h1><p class="sub" id="sub">每日一题 · 唯一解 · 离线可玩，进度只存本机。</p></div>
+<button class="chip" id="langBtn" type="button">English</button></div>
+<div class="row" role="group" aria-label="难度">
+<button class="chip diff" data-d="easy" type="button">简单</button>
+<button class="chip diff" data-d="medium" type="button">中等</button>
+<button class="chip diff" data-d="hard" type="button">困难</button>
+<button class="chip" id="dailyBtn" type="button">📅 每日</button></div>
+<div class="stats"><span id="statDiff"></span><span>⏱ <b id="timer">00:00</b></span>
+<span id="statMist"></span><span id="statBest"></span></div>
+<div id="board" role="grid" aria-label="数独棋盘"></div>
+<div id="pad" aria-label="数字键盘"></div>
+<div class="tools">
+<button id="undoBtn" type="button">↩ 撤销</button>
+<button id="eraseBtn" type="button">⌫ 擦除</button>
+<button id="noteBtn" type="button" aria-pressed="false">✏️ 笔记</button>
+<button id="hintBtn" type="button">💡 提示</button></div>
+<p id="msg" role="status"></p>
+<button class="primary" id="newBtn" type="button">新的一局</button>
+<button class="primary" id="shareBtn" type="button" hidden>分享成绩</button>
+</div></div>
+<script>
+'use strict';
+/* 纯逻辑层（生成/求解）与 DOM 分离：自测可在无 DOM 环境直接验唯一解。 */
+function mulberry32(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;
+  var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;
+  return((t^t>>>14)>>>0)/4294967296;};}
+function shuffled(arr,rnd){var a=arr.slice();for(var i=a.length-1;i>0;i--){
+  var j=Math.floor(rnd()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function fullGrid(rnd){
+  var base=3,side=9;
+  function pattern(r,c){return(base*(r%base)+Math.floor(r/base)+c)%side;}
+  function bands(){var out=[];shuffled([0,1,2],rnd).forEach(function(g){
+    shuffled([0,1,2],rnd).forEach(function(r){out.push(g*base+r);});});return out;}
+  var rows=bands(),cols=bands(),nums=shuffled([1,2,3,4,5,6,7,8,9],rnd),grid=[];
+  rows.forEach(function(r){cols.forEach(function(c){grid.push(nums[pattern(r,c)]);});});
+  return grid;}
+/* MRV 回溯计数，cap 封顶：验唯一解只需数到 2。 */
+function countSolutions(grid,cap){
+  var g=grid.slice(),count=0;
+  function candidates(i){
+    var used={},r=Math.floor(i/9),c=i%9,k;
+    for(k=0;k<9;k++){used[g[r*9+k]]=1;used[g[k*9+c]]=1;}
+    var br=Math.floor(r/3)*3,bc=Math.floor(c/3)*3;
+    for(var dr=0;dr<3;dr++)for(var dc=0;dc<3;dc++)used[g[(br+dr)*9+bc+dc]]=1;
+    var out=[];for(var n=1;n<=9;n++)if(!used[n])out.push(n);return out;}
+  (function solve(){
+    if(count>=cap)return;
+    var best=-1,bestC=null;
+    for(var i=0;i<81;i++){if(g[i])continue;
+      var cand=candidates(i);
+      if(!cand.length)return;
+      if(!bestC||cand.length<bestC.length){best=i;bestC=cand;if(cand.length===1)break;}}
+    if(best<0){count++;return;}
+    for(var j=0;j<bestC.length;j++){g[best]=bestC[j];solve();g[best]=0;
+      if(count>=cap)return;}
+  })();
+  return count;}
+var REMOVALS={easy:38,medium:48,hard:56};
+function generate(seed,difficulty){
+  var rnd=mulberry32(seed),solution=fullGrid(rnd),puzzle=solution.slice();
+  var target=REMOVALS[difficulty]||REMOVALS.easy,removed=0;
+  var order=shuffled(Array.from({length:81},function(_,i){return i;}),rnd);
+  for(var k=0;k<order.length&&removed<target;k++){
+    var i=order[k],keep=puzzle[i];puzzle[i]=0;
+    if(countSolutions(puzzle,2)!==1)puzzle[i]=keep;else removed++;}
+  return{puzzle:puzzle,solution:solution,removed:removed};}
+function dailySeed(date){
+  var s=date.getFullYear()*10000+(date.getMonth()+1)*100+date.getDate();
+  return (s*2654435761)>>>0;}
+globalThis.__starSudoku={generate:generate,countSolutions:countSolutions,
+  dailySeed:dailySeed,REMOVALS:REMOVALS};
+
+if(typeof document!=='undefined')(function(){
+var $=function(id){return document.getElementById(id);};
+var store={get:function(k){try{return localStorage.getItem('star-sudoku:'+k);}catch(e){return null;}},
+  set:function(k,v){try{localStorage.setItem('star-sudoku:'+k,v);}catch(e){}}};
+var STR={zh:{title:'⭐ 折星数独',sub:'每日一题 · 唯一解 · 离线可玩，进度只存本机。',
+  easy:'简单',medium:'中等',hard:'困难',daily:'📅 每日',undo:'↩ 撤销',erase:'⌫ 擦除',
+  note:'✏️ 笔记',hint:'💡 提示',newGame:'新的一局',share:'分享成绩',mistakes:'错误 ',
+  best:'最佳 ',none:'—',win:'🎉 完成！用时 ',hintsLeft:'提示剩 ',noHint:'提示用完了',
+  dailyTag:'每日题 · ',copied:'成绩已复制 ✓',langBtn:'English'},
+ en:{title:'⭐ Star Sudoku',sub:'Daily puzzle · unique solution · offline, progress stays on device.',
+  easy:'Easy',medium:'Medium',hard:'Hard',daily:'📅 Daily',undo:'↩ Undo',erase:'⌫ Erase',
+  note:'✏️ Notes',hint:'💡 Hint',newGame:'New game',share:'Share result',mistakes:'Mistakes ',
+  best:'Best ',none:'—',win:'🎉 Solved in ',hintsLeft:'Hints left ',noHint:'No hints left',
+  dailyTag:'Daily · ',copied:'Result copied ✓',langBtn:'中文'}};
+var en=false;function t(k){return(en?STR.en:STR.zh)[k];}
+var diff='easy',isDaily=false,puzzle=[],solution=[],given=[],vals=[],notes=[],
+  sel=-1,noteMode=false,hints=3,mistakes=0,seconds=0,timerId=null,history=[],won=false;
+function buzz(ms){try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function bestKey(){return'best:'+diff;}
+function renderStats(){
+  $('statDiff').textContent=(isDaily?t('dailyTag'):'')+t(diff);
+  $('timer').textContent=fmt(seconds);
+  $('statMist').textContent=t('mistakes')+mistakes;
+  var b=store.get(bestKey());
+  $('statBest').textContent=t('best')+(b?fmt(Number(b)):t('none'));
+  document.querySelectorAll('.diff').forEach(function(el){
+    el.setAttribute('aria-pressed',String(el.dataset.d===diff&&!isDaily));});
+  $('dailyBtn').setAttribute('aria-pressed',String(isDaily));
+  $('hintBtn').textContent=t('hint')+' '+hints;}
+function conflicts(){
+  var bad={};
+  for(var i=0;i<81;i++){if(!vals[i])continue;
+    for(var j=i+1;j<81;j++){if(vals[j]!==vals[i])continue;
+      var ri=Math.floor(i/9),ci=i%9,rj=Math.floor(j/9),cj=j%9;
+      if(ri===rj||ci===cj||(Math.floor(ri/3)===Math.floor(rj/3)&&Math.floor(ci/3)===Math.floor(cj/3))){
+        bad[i]=1;bad[j]=1;}}}
+  return bad;}
+function render(){
+  var board=$('board'),bad=conflicts(),sr=sel>=0?Math.floor(sel/9):-1,sc=sel>=0?sel%9:-1;
+  board.replaceChildren();
+  for(var i=0;i<81;i++)(function(i){
+    var r=Math.floor(i/9),c=i%9,cell=document.createElement('button');
+    cell.type='button';cell.className='cell'+(given[i]?' given':'')+(bad[i]?' bad':'')
+      +(r%3===2&&r<8?' r3':'')+(c%3===2&&c<8?' c3':'');
+    if(sel>=0&&(r===sr||c===sc||(Math.floor(r/3)===Math.floor(sr/3)&&Math.floor(c/3)===Math.floor(sc/3))))
+      cell.classList.add('peer');
+    if(sel>=0&&vals[sel]&&vals[i]===vals[sel])cell.classList.add('same');
+    if(i===sel)cell.classList.add('sel');
+    cell.setAttribute('role','gridcell');
+    cell.setAttribute('aria-label',(r+1)+','+(c+1)+(vals[i]?' = '+vals[i]:''));
+    if(vals[i])cell.textContent=vals[i];
+    else if(notes[i].length){var box=document.createElement('span');box.className='notes';
+      for(var n=1;n<=9;n++){var s=document.createElement('span');
+        s.textContent=notes[i].includes(n)?n:'';box.appendChild(s);}
+      cell.appendChild(box);}
+    cell.onclick=function(){sel=i;render();};
+    board.appendChild(cell);})(i);
+  var pad=$('pad');pad.replaceChildren();
+  for(var n=1;n<=9;n++)(function(n){
+    var b=document.createElement('button');b.type='button';b.textContent=n;
+    if(vals.filter(function(v){return v===n;}).length>=9)b.className='done';
+    b.onclick=function(){input(n);};pad.appendChild(b);})(n);
+  renderStats();}
+function snapshot(){history.push(JSON.stringify({vals:vals,notes:notes,mistakes:mistakes}));
+  if(history.length>200)history.shift();}
+function checkWin(){
+  for(var i=0;i<81;i++)if(vals[i]!==solution[i])return;
+  won=true;clearInterval(timerId);buzz([60,40,120]);
+  var b=store.get(bestKey());
+  if(!b||seconds<Number(b))store.set(bestKey(),String(seconds));
+  $('msg').textContent=t('win')+fmt(seconds)+' · '+t('mistakes')+mistakes;
+  $('shareBtn').hidden=false;renderStats();}
+function input(n){
+  if(won||sel<0||given[sel])return;
+  snapshot();
+  if(noteMode){if(vals[sel]){history.pop();return;}
+    var k=notes[sel].indexOf(n);
+    if(k>=0)notes[sel].splice(k,1);else notes[sel].push(n);
+  }else{
+    vals[sel]=vals[sel]===n?0:n;notes[sel]=[];
+    if(vals[sel]&&vals[sel]!==solution[sel]){mistakes++;buzz(80);}
+    else if(vals[sel]){buzz(15);
+      var r=Math.floor(sel/9),c=sel%9;
+      for(var i=0;i<81;i++){var ri=Math.floor(i/9),ci=i%9;
+        if(ri===r||ci===c||(Math.floor(ri/3)===Math.floor(r/3)&&Math.floor(ci/3)===Math.floor(c/3)))
+          notes[i]=notes[i].filter(function(x){return x!==n;});}}}
+  render();checkWin();}
+function start(seed){
+  var g=generate(seed,diff);
+  puzzle=g.puzzle;solution=g.solution;given=puzzle.map(function(v){return v!==0;});
+  vals=puzzle.slice();notes=Array.from({length:81},function(){return[];});
+  sel=puzzle.indexOf(0);hints=3;mistakes=0;seconds=0;history=[];won=false;noteMode=false;
+  $('noteBtn').setAttribute('aria-pressed','false');
+  $('msg').textContent='';$('shareBtn').hidden=true;
+  clearInterval(timerId);
+  timerId=setInterval(function(){if(!document.hidden&&!won){seconds++;$('timer').textContent=fmt(seconds);}},1000);
+  render();}
+function applyLang(){
+  document.documentElement.lang=en?'en':'zh-CN';
+  $('langBtn').textContent=t('langBtn');$('title').textContent=t('title');
+  $('sub').textContent=t('sub');$('dailyBtn').textContent=t('daily');
+  document.querySelectorAll('.diff').forEach(function(el){el.textContent=t(el.dataset.d);});
+  $('undoBtn').textContent=t('undo');$('eraseBtn').textContent=t('erase');
+  $('noteBtn').textContent=t('note');$('newBtn').textContent=t('newGame');
+  $('shareBtn').textContent=t('share');renderStats();}
+$('langBtn').onclick=function(){en=!en;applyLang();};
+document.querySelectorAll('.diff').forEach(function(el){
+  el.onclick=function(){diff=el.dataset.d;isDaily=false;
+    start((Math.random()*4294967296)>>>0);};});
+$('dailyBtn').onclick=function(){isDaily=true;diff='medium';start(dailySeed(new Date()));};
+$('newBtn').onclick=function(){isDaily=false;start((Math.random()*4294967296)>>>0);};
+$('undoBtn').onclick=function(){if(!history.length||won)return;
+  var s=JSON.parse(history.pop());vals=s.vals;notes=s.notes;mistakes=s.mistakes;render();};
+$('eraseBtn').onclick=function(){if(won||sel<0||given[sel])return;
+  snapshot();vals[sel]=0;notes[sel]=[];render();};
+$('noteBtn').onclick=function(){noteMode=!noteMode;
+  $('noteBtn').setAttribute('aria-pressed',String(noteMode));};
+$('hintBtn').onclick=function(){
+  if(won)return;
+  if(hints<=0){$('msg').textContent=t('noHint');return;}
+  var target=(sel>=0&&!given[sel]&&vals[sel]!==solution[sel])?sel:vals.findIndex(function(v,i){return v!==solution[i];});
+  if(target<0)return;
+  snapshot();hints--;sel=target;vals[target]=solution[target];notes[target]=[];
+  $('msg').textContent=t('hintsLeft')+hints;buzz(20);render();checkWin();};
+$('shareBtn').onclick=function(){
+  var text=t('title')+' '+t(diff)+' '+fmt(seconds)+' · '+t('mistakes')+mistakes;
+  if(navigator.share)navigator.share({title:t('title'),text:text}).catch(function(){});
+  else if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(text).then(function(){$('msg').textContent=t('copied');})
+      .catch(function(){$('msg').textContent=text;});
+  else $('msg').textContent=text;};
+document.addEventListener('keydown',function(e){
+  if(sel<0)return;var r=Math.floor(sel/9),c=sel%9;
+  if(e.key>='1'&&e.key<='9')input(Number(e.key));
+  else if(e.key==='Backspace'||e.key==='Delete')$('eraseBtn').click();
+  else if(e.key==='ArrowUp'&&r>0){sel-=9;render();}
+  else if(e.key==='ArrowDown'&&r<8){sel+=9;render();}
+  else if(e.key==='ArrowLeft'&&c>0){sel-=1;render();}
+  else if(e.key==='ArrowRight'&&c<8){sel+=1;render();}
+  else return;
+  e.preventDefault();});
+applyLang();isDaily=true;diff='medium';start(dailySeed(new Date()));
+})();
+</script>
+</body></html>
