@@ -138,8 +138,8 @@ def main():
     catalog["updatedAt"] = "2026-12-25T14:45:00Z"
     catalog["marksURL"] = "https://raw.githubusercontent.com/xiaoyuzhou21/stardock-games/main/marks.json"
     catalog["description"] = ("星坞 StarDock 官方精选：旗舰 10 件（多人派对 5 / 高频工具 3 / 原生能力展示 2）"
-                              "与更多精选内容包，.stardock 格式下载与投稿上传。任何人可托管自己的精选源供用户订阅"
-                              "（联邦目录），官方只做审核推荐与安全标记。")
+                              "与更多精选内容包，.stardock 格式下载。出于安全原因，公开上传与投稿审核通道已关闭，"
+                              "精选内容仅通过官方渠道发布；用户也可订阅自托管的精选源（联邦目录）。")
     json.dump(catalog, open(catalog_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(catalog_path, "a", encoding="utf-8").write("\n")
     print(f"catalog: {len(catalog['apps'])} apps")
